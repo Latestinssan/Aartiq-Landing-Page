@@ -5,7 +5,8 @@ import { net } from "@/data/facts";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-    description: "Privacy Policy for Aartiq - AI-Integrated Browser. Learn how we handle your data, what we collect, and your rights.",
+  description:
+    "Privacy Policy for Aartiq Desktop and Aartiq Mobile (com.aartiq). Learn how we handle your data, Android permissions, Firebase sync, and your deletion rights.",
   alternates: {
     canonical: "https://aartiq.ponsrischool.in/privacy",
   },
@@ -32,13 +33,14 @@ export default function PrivacyPolicy() {
             </div>
             <div>
               <h1 className="text-4xl font-black tracking-tight">Privacy Policy</h1>
-              <p className="mt-1 text-sm text-white/40">Last updated: October 11, 2026</p>
+              <p className="mt-1 text-sm text-white/40">Last updated: December 6, 2026</p>
             </div>
           </div>
           <p className="max-w-3xl text-lg font-medium leading-relaxed text-white/50">
-            Aartiq is an open-source browser with a built-in AI assistant. This policy explains what data we
-            handle, how it is processed, and your rights. Because Aartiq runs locally on your machine,
-            most data never leaves your device.
+            Aartiq is an open-source browser and AI companion across Desktop and Mobile (Android package{" "}
+            <code className="text-sky-400">com.aartiq</code>). This policy explains what data we handle,
+            how Android/iOS permissions and optional Firebase services are used, and how you can delete
+            your account and data.
           </p>
         </div>
 
@@ -231,11 +233,58 @@ export default function PrivacyPolicy() {
             </div>
           </section>
 
-          {/* 8. Changes */}
+          {/* 8. Mobile App & Device Permissions */}
+          <section>
+            <h2 id="mobile-permissions" className="mb-6 flex items-center gap-3 text-2xl font-black">
+              <Shield size={22} className="text-sky-400" />
+              8. Aartiq Mobile App &amp; Device Permissions (com.aartiq)
+            </h2>
+            <div className="glass-card p-8 space-y-4 text-white/60 leading-relaxed">
+              <p>
+                The Aartiq Android and iOS companion app uses only the permissions required for user-initiated features.
+                You can use the browser in <strong className="text-white/80">Guest Mode</strong> without signing in:
+              </p>
+              <ul className="space-y-3 mt-4">
+                {[
+                  "Account & Sign-In (Optional): If you sign in with Google or Email/Password via Firebase Authentication, we process your Firebase UID, email address, display name, and profile photo solely to authenticate your devices and enable Cloud Sync.",
+                  "Camera (Optional, on-demand): Used only when you open the QR code scanner to pair with Aartiq Desktop or grant camera access to a website you visit. No photos or video are ever uploaded to Aartiq.",
+                  "Microphone (Optional, on-demand): Used only for voice search or WebRTC/media sites you explicitly allow.",
+                  "Biometrics & Screen Lock (Local only): Used via Android BiometricPrompt / iOS LocalAuthentication for dual-gate approval of sensitive desktop actions. Biometric data never leaves your device.",
+                  "Secure Local Storage: Master PINs (PBKDF2-SHA256) and 256-bit desktop pairing tokens are stored in Android Keystore / iOS Keychain.",
+                  "Storage (Android 10 and below): Used only to save files you explicitly download.",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* 9. Account & Data Deletion */}
+          <section>
+            <h2 id="account-deletion" className="mb-6 flex items-center gap-3 text-2xl font-black">
+              <Database size={22} className="text-rose-400" />
+              9. Account &amp; Data Deletion
+            </h2>
+            <div className="glass-card p-8 text-white/60 leading-relaxed space-y-4">
+              <p>
+                You can delete your Aartiq account, Firebase Cloud Sync data, and local browser data at any time.
+                Visit our dedicated{" "}
+                <Link href="/account-deletion" className="text-sky-400 font-semibold hover:underline">
+                  Account &amp; Data Deletion page
+                </Link>{" "}
+                for step-by-step instructions and direct deletion requests.
+              </p>
+            </div>
+          </section>
+
+          {/* 10. Changes */}
           <section>
             <h2 id="changes" className="mb-6 flex items-center gap-3 text-2xl font-black">
               <Database size={22} className="text-orange-400" />
-              8. Changes to This Policy
+              10. Changes to This Policy
             </h2>
             <div className="glass-card p-8 text-white/60 leading-relaxed space-y-4">
               <p>
@@ -246,11 +295,11 @@ export default function PrivacyPolicy() {
             </div>
           </section>
 
-          {/* 9. Contact */}
+          {/* 11. Contact */}
           <section>
             <h2 id="contact" className="mb-6 flex items-center gap-3 text-2xl font-black">
               <Mail size={22} className="text-pink-400" />
-              9. Contact
+              11. Contact
             </h2>
             <div className="glass-card p-8 text-white/60 leading-relaxed space-y-4">
               <p>
@@ -260,6 +309,10 @@ export default function PrivacyPolicy() {
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pink-400" />
                   Email: <a href="mailto:support@ponsrischool.in" className="text-sky-400 hover:underline">support@ponsrischool.in</a>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pink-400" />
+                  Account Deletion: <Link href="/account-deletion" className="text-sky-400 hover:underline">aartiq.ponsrischool.in/account-deletion</Link>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pink-400" />

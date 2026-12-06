@@ -1392,6 +1392,7 @@ export default function Home() {
                   <ul className="space-y-5 text-xs font-black uppercase tracking-widest text-white/40">
                      <li><a href="/docs" className="hover:text-sky-400 transition">Documentation</a></li>
                      <li><a href="/privacy" className="hover:text-sky-400 transition">Privacy Policy</a></li>
+                     <li><a href="/account-deletion" className="hover:text-sky-400 transition">Account Deletion</a></li>
                      <li><a href="https://github.com/Latestinssan/Aartiq/security" className="hover:text-sky-400 transition">Security</a></li>
                   </ul>
                </div>

@@ -34,5 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${SITE}/docs/contributing`, lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.5 },
         { url: `${SITE}/mcp-settings`, lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.5 },
         { url: `${SITE}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.3 },
+        { url: `${SITE}/account-deletion`, lastModified: LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.3 },
     ];
 }
