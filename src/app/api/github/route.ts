@@ -28,6 +28,8 @@ export interface GitHubStats {
   open_issues: number;
   contributors: number;
   pull_requests: number;
+  /** Sum of download_count across all published release assets. */
+  downloads: number;
 }
 
 export interface GitHubSnapshot {
@@ -43,6 +45,7 @@ const EMPTY_STATS: GitHubStats = {
   open_issues: 0,
   contributors: 0,
   pull_requests: 0,
+  downloads: 0,
 };
 
 /** Returns null for any non-2xx response instead of parsing the error body. */
@@ -60,9 +63,25 @@ function count(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : 0;
 }
 
+function sumDownloads(releases: unknown): number {
+  if (!Array.isArray(releases)) return 0;
+  let total = 0;
+  for (const rel of releases) {
+    if (!rel || typeof rel !== 'object') continue;
+    const assets = (rel as Record<string, unknown>).assets;
+    if (!Array.isArray(assets)) continue;
+    for (const asset of assets) {
+      if (!asset || typeof asset !== 'object') continue;
+      total += count((asset as Record<string, unknown>).download_count);
+    }
+  }
+  return total;
+}
+
 export async function GET() {
-  const [release, repo, contributors, pullRequests] = await Promise.all([
+  const [release, releases, repo, contributors, pullRequests] = await Promise.all([
     getJson(`https://api.github.com/repos/${REPO}/releases/latest`),
+    getJson(`https://api.github.com/repos/${REPO}/releases?per_page=100`),
     getJson(`https://api.github.com/repos/${REPO}`),
     getJson(`https://api.github.com/repos/${REPO}/contributors?per_page=100`),
     getJson(`https://api.github.com/search/issues?q=repo:${REPO}+is:pr`),
@@ -79,6 +98,7 @@ export async function GET() {
       open_issues: count(repoRecord.open_issues_count),
       contributors: Array.isArray(contributors) ? contributors.length : 0,
       pull_requests: count(searchRecord.total_count),
+      downloads: sumDownloads(releases),
     },
     degraded: release === null,
   };

@@ -14,7 +14,9 @@ import {
   Lock, 
   Cpu, 
   ExternalLink,
-  CheckCircle2
+  CheckCircle2,
+  Copy,
+  Check
 } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 import { auth } from "@/lib/firebase";
@@ -22,9 +24,38 @@ import { APP_INFO } from "@/lib/version";
 import { version } from "@/data/facts";
 import { GitHubRelease, getReleaseDownloadLinks, isGitHubRelease } from "@/lib/github-release";
 
+const INSTALL_COMMANDS = [
+  {
+    id: "macos",
+    label: "macOS",
+    arch: "Apple Silicon / Intel",
+    command: "curl -fsSL https://aartiq.ponsrischool.in/install.sh | sh",
+  },
+  {
+    id: "homebrew",
+    label: "macOS (Homebrew)",
+    arch: "Tap + Cask",
+    command: "brew tap Latestinssan/aartiq https://github.com/Latestinssan/homebrew-aartiq && brew install --cask aartiq",
+  },
+  {
+    id: "linux",
+    label: "Linux",
+    arch: "x86_64 / arm64",
+    command: "curl -fsSL https://aartiq.ponsrischool.in/install-linux.sh | bash",
+  },
+  {
+    id: "windows",
+    label: "Windows",
+    arch: "PowerShell 5.1+ / 7+",
+    command: 'Invoke-RestMethod "https://aartiq.ponsrischool.in/install.ps1" | Invoke-Expression',
+  },
+] as const;
+
 export default function DownloadsPage() {
   const [user, setUser] = useState<any>(null);
   const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
+  const [totalDownloads, setTotalDownloads] = useState<number | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
     auth.onAuthStateChanged((user) => setUser(user));
@@ -34,6 +65,8 @@ export default function DownloadsPage() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         setLatestRelease(isGitHubRelease(data?.release) ? data.release : null);
+        const n = data?.stats?.downloads;
+        if (typeof n === "number" && Number.isFinite(n)) setTotalDownloads(n);
       })
       .catch((err) => console.error("Release fetch failed:", err));
   }, []);
@@ -48,6 +81,16 @@ export default function DownloadsPage() {
           : Smartphone,
     }));
   }, [latestRelease]);
+
+  const copyCommand = async (id: string, command: string) => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopied(id);
+      setTimeout(() => setCopied((current) => (current === id ? null : current)), 1800);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#03040b] text-white font-outfit">
@@ -72,8 +115,53 @@ export default function DownloadsPage() {
               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-sky-400 mb-2">Stable Build Pipeline</p>
               <h4 className="text-2xl font-black">{latestRelease?.tag_name || `${version.tag} Stable`}</h4>
               <p className="text-xs font-bold text-white/20 uppercase tracking-widest mt-1">Apple Silicon and Intel builds stay in sync with GitHub releases</p>
+              {totalDownloads !== null && (
+                <p className="mt-4 text-[10px] font-black uppercase tracking-[0.35em] text-white/30">
+                  <span className="text-sky-400">{totalDownloads.toLocaleString("en-US")}</span> total downloads
+                </p>
+              )}
             </div>
           </motion.div>
+        </section>
+
+        <section className="mb-24">
+          <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-sky-400 mb-3">One-line Installers</p>
+              <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">Install from the terminal.</h2>
+              <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-white/40">
+                The script detects your architecture, downloads the latest release, verifies the SHA-256 checksum when a sidecar is published, and keeps the previous install as a backup until the new one lands.
+              </p>
+            </div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/20">Set <span className="text-white/40">AARTIQ_INSTALL_DIR</span> to change destination</p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {INSTALL_COMMANDS.map((item) => (
+              <div key={item.id} className="rounded-[32px] border border-white/5 bg-white/[0.02] p-8 shadow-2xl">
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="mb-2 flex items-center gap-3">
+                      <span className="text-sm font-black uppercase tracking-[0.2em]">{item.label}</span>
+                      <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">{item.arch}</span>
+                    </div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/20">Hosted on aartiq.ponsrischool.in · counted in downloads</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyCommand(item.id, item.command)}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/50 transition-colors hover:bg-sky-500/10 hover:text-sky-400"
+                    aria-label={`Copy ${item.label} install command`}
+                  >
+                    {copied === item.id ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-[#06080f] p-4 text-[11px] leading-relaxed text-sky-100/80">
+                  <code>{item.command}</code>
+                </pre>
+              </div>
+            ))}
+          </div>
         </section>
 
         <div className="grid gap-10 sm:grid-cols-2 xl:grid-cols-5">
@@ -139,8 +227,8 @@ export default function DownloadsPage() {
 
                 <p className="max-w-xl text-sm font-medium leading-relaxed text-white/40">
                   The Android companion ships as an <span className="font-bold text-white/60">.apk</span> you side-load from the
-                  downloads page above &mdash; there is no Google Play listing. The iOS build is produced unsigned by CI and is
-                  not distributed.
+                  downloads page above &mdash; there is no Google Play listing. The iOS build is unsigned and can be sideloaded via{" "}
+                  <a className="text-sky-400 underline underline-offset-4" href="https://aartiq.ponsrischool.in/altstore">AltStore</a>.
                 </p>
              </div>
              

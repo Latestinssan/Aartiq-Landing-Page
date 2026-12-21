@@ -1,6 +1,7 @@
 export interface GitHubReleaseAsset {
   name: string;
   browser_download_url: string;
+  download_count?: number;
 }
 
 export interface GitHubRelease {
@@ -31,13 +32,14 @@ export interface ReleaseDownloadLink {
   arch: string;
   file: string;
   link: string;
-  platform: "windows" | "macos" | "linux" | "android";
+  platform: "windows" | "macos" | "linux" | "android" | "ios";
 }
 
 const isDmg = (name: string) => /\.dmg$/i.test(name);
 const isWindowsInstaller = (name: string) => /\.exe$/i.test(name);
 const isLinuxInstaller = (name: string) => /\.AppImage$|\.deb$/i.test(name);
 const isAndroidInstaller = (name: string) => /\.apk$/i.test(name);
+const isIosInstaller = (name: string) => /\.ipa$/i.test(name);
 
 const hasToken = (name: string, pattern: RegExp) => pattern.test(name);
 
@@ -114,6 +116,7 @@ export function getReleaseDownloadLinks(release: GitHubRelease | null): ReleaseD
   const windowsAsset = release.assets.find((asset) => isWindowsInstaller(asset.name));
   const linuxAsset = release.assets.find((asset) => isLinuxInstaller(asset.name));
   const androidAsset = release.assets.find((asset) => isAndroidInstaller(asset.name));
+  const iosAsset = release.assets.find((asset) => isIosInstaller(asset.name));
 
   const downloads: ReleaseDownloadLink[] = [];
 
@@ -149,6 +152,17 @@ export function getReleaseDownloadLinks(release: GitHubRelease | null): ReleaseD
       file: androidAsset.name,
       link: androidAsset.browser_download_url,
       platform: "android",
+    });
+  }
+
+  if (iosAsset) {
+    downloads.push({
+      key: "ios",
+      label: "iOS (AltStore)",
+      arch: "Sideload IPA",
+      file: iosAsset.name,
+      link: "https://aartiq.ponsrischool.in/altstore",
+      platform: "ios",
     });
   }
 

@@ -58,6 +58,7 @@ interface GitHubStats {
   open_issues: number;
   contributors: number;
   pull_requests: number;
+  downloads: number;
 }
 
 const EMPTY_GITHUB_STATS: GitHubStats = {
@@ -66,6 +67,7 @@ const EMPTY_GITHUB_STATS: GitHubStats = {
   open_issues: 0,
   contributors: 0,
   pull_requests: 0,
+  downloads: 0,
 };
 
 const featureHighlights = [
@@ -1046,8 +1048,9 @@ export default function Home() {
                   </Link>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-5">
+              <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
                  {[
+                    { icon: Download, label: "Downloads", value: githubStats.downloads, color: "text-cyan-400" },
                     { icon: Star, label: "Stars", value: githubStats.stars, color: "text-amber-400" },
                     { icon: Users, label: "Contributors", value: githubStats.contributors, color: "text-sky-400" },
                     { icon: GitPullRequest, label: "Pull Requests", value: githubStats.pull_requests, color: "text-purple-400" },

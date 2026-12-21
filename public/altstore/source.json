@@ -1,0 +1,39 @@
+{
+  "name": "Aartiq",
+  "identifier": "in.ponsrischool.aartiq.source",
+  "subtitle": "Open-source AI-native browser companion",
+  "description": "Official AltStore source for Aartiq, the open-source AI-native browser companion app.",
+  "iconURL": "https://aartiq.ponsrischool.in/icon.png",
+  "website": "https://aartiq.ponsrischool.in",
+  "tintColor": "#38BDF8",
+  "apps": [
+    {
+      "beta": false,
+      "name": "Aartiq",
+      "bundleIdentifier": "com.aartiq",
+      "developerName": "Latestinssan",
+      "subtitle": "AI-native browser companion",
+      "localizedDescription": "Aartiq is an open-source AI-native browser companion. This iOS build is distributed unsigned via GitHub Releases and can be sideloaded with AltStore.",
+      "iconURL": "https://aartiq.ponsrischool.in/icon.png",
+      "tintColor": "#38BDF8",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.3.8",
+          "date": "2026-10-04T16:05:37Z",
+          "localizedDescription": "Aartiq v0.3.8 iOS companion build.",
+          "downloadURL": "https://github.com/Latestinssan/Aartiq/releases/download/v0.3.8/Aartiq.ipa",
+          "size": 22366609,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {},
+      "version": "0.3.8",
+      "versionDate": "2026-10-04T16:05:37Z",
+      "versionDescription": "Aartiq v0.3.8 iOS companion build.",
+      "downloadURL": "https://github.com/Latestinssan/Aartiq/releases/download/v0.3.8/Aartiq.ipa",
+      "size": 22366609
+    }
+  ],
+  "news": []
+}
