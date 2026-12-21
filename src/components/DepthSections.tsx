@@ -13,6 +13,7 @@ import {
   MotionValue,
 } from "framer-motion";
 import { ArrowRight, Bot } from "lucide-react";
+import { WordReveal } from "./AnimatedText";
 
 /* ---------- Built-with marquee ---------- */
 const STACK = ["Electron", "Next.js", "TypeScript", "Ollama", "Flutter", "Firebase", "Tesseract OCR"];
@@ -72,6 +73,8 @@ export function LoopStack() {
 
   const spread = useTransform(p, [0, 0.3], [reduce ? 1 : 0, 1]);
   const rotateZ = useTransform(p, [0, 0.3], [reduce ? -18 : 0, -18]);
+  const rotateX = useTransform(p, [0, 0.3, 1], [reduce ? 62 : 78, 62, 48]);
+  const stackScale = useTransform(p, [0, 0.3, 1], [0.92, 1, 1.06]);
 
   return (
     <div ref={ref} id="loop" className={`scroll-mt-24 ${reduce ? "py-24" : "h-[330vh]"}`}>
@@ -81,7 +84,8 @@ export function LoopStack() {
             <Bot size={14} /> The Aartiq Loop
           </div>
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-            Six steps. <span className="text-cyan-300">One permission gate.</span>
+            <WordReveal text="Six steps." />{" "}
+            <WordReveal text="One permission gate." className="text-cyan-300" delay={0.3} />
           </h2>
           <ul className="mt-8 space-y-3">
             {LOOP.map(([t, d], i) => (
@@ -98,7 +102,7 @@ export function LoopStack() {
 
         <div className="relative flex h-[46vh] items-center justify-center lg:h-[70vh]" style={{ perspective: 1400 }}>
           <motion.div
-            style={{ rotateX: 62, rotateZ, transformStyle: "preserve-3d" }}
+            style={{ rotateX, rotateZ, scale: stackScale, transformStyle: "preserve-3d" }}
             className="relative h-[220px] w-[min(78vw,440px)] sm:h-[280px]"
           >
             {LOOP.map((_, i) => (
@@ -170,20 +174,24 @@ export function FeatureTiles({ items }: { items: Feature[] }) {
 /* ---------- Closing CTA ---------- */
 export function ClosingCta() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
-  const rotateX = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
 
   return (
-    <section ref={ref} className="py-24 sm:py-32" style={{ perspective: 1400 }}>
-      <motion.div style={{ scale, rotateX }} className="relative overflow-hidden rounded-[3rem] border border-white/10 bg-[#05060d] px-6 py-28 text-center sm:py-40">
+    <section ref={ref} className="relative left-1/2 mt-24 w-screen -translate-x-1/2" style={{ perspective: 1400 }}>
+      <motion.div
+        style={{ rotateX, transformOrigin: "50% 100%" }}
+        className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#05060d_0%,#03040b_100%)] px-6 py-28 text-center sm:py-36"
+      >
         <div className="pointer-events-none absolute inset-0">
           <span className="aurora-blob a" />
           <span className="aurora-blob b" />
           <span className="aurora-blob c" />
         </div>
         <div className="relative z-10">
-          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">Start browsing with Aartiq</h2>
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+            <WordReveal text="Start browsing with Aartiq" shineLast />
+          </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Open source. Local-first. It asks before it acts.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition hover:bg-sky-300">

@@ -14,6 +14,7 @@ import {
   MotionValue,
 } from "framer-motion";
 import { ArrowRight, Cpu, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
+import { WordReveal } from "./AnimatedText";
 
 const HEADLINE = ["For", "Questions", "That", "Matter."];
 
@@ -103,8 +104,9 @@ function AppWindow() {
         width={2400}
         height={1408}
         priority
+        draggable={false}
         sizes="(min-width: 1280px) 1180px, 92vw"
-        className="h-auto w-full drop-shadow-[0_50px_90px_rgba(56,189,248,0.25)]"
+        className="h-auto w-full select-none drop-shadow-[0_50px_90px_rgba(56,189,248,0.25)]"
       />
       <AgentDemo />
     </div>
@@ -137,16 +139,23 @@ function FloatCard({ p, item }: { p: MotionValue<number>; item: (typeof LOOP_CAR
   );
 }
 
-export function ScrollScene({ versionLabel }: { versionLabel: string }) {
+export function ScrollScene() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.4 });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.35 });
 
-  const rotateX = useTransform(p, [0, 0.55], [reduce ? 0 : 58, 0]);
-  const scale = useTransform(p, [0, 0.55], [reduce ? 1 : 0.72, 1]);
-  const y = useTransform(p, [0, 0.55], [reduce ? "44vh" : "56vh", reduce ? "44vh" : "-7vh"]);
-  const glow = useTransform(p, [0, 0.55], [0.25, 0.9]);
+  const rotateX = useTransform(p, [0, 0.62], [reduce ? 0 : 62, 0]);
+  const rotateY = useTransform(p, [0, 0.62], [reduce ? 0 : -9, 0]);
+  const rotateZ = useTransform(p, [0, 0.62], [reduce ? 0 : 3, 0]);
+  const scale = useTransform(p, [0, 0.62], [reduce ? 1 : 0.66, 1]);
+  const y = useTransform(p, [0, 0.62], [reduce ? "44vh" : "62vh", reduce ? "44vh" : "-10vh"]);
+  const z = useTransform(p, [0, 0.62], [reduce ? 0 : -260, 0]);
+  const blur = useTransform(p, [0, 0.34, 0.62], [reduce ? 0 : 7, 3, 0]);
+  const filter = useTransform(blur, (b) => `blur(${b}px)`);
+  const glow = useTransform(p, [0, 0.55], [0.2, 0.95]);
+  const imgOpacity = useTransform(p, [0, 0.3], [0.55, 1]);
+  const auroraY = useTransform(p, [0, 1], ["0%", "-16%"]);
   const textOpacity = useTransform(p, [0, 0.22], [1, reduce ? 1 : 0]);
   const textY = useTransform(p, [0, 0.22], [0, reduce ? 0 : -70]);
   const hint = useTransform(p, [0, 0.08], [1, 0]);
@@ -167,36 +176,31 @@ export function ScrollScene({ versionLabel }: { versionLabel: string }) {
         }}
       >
         {/* animated aurora */}
-        <div className="pointer-events-none absolute inset-0">
+        <motion.div style={{ y: auroraY }} className="pointer-events-none absolute inset-0">
           <span className="aurora-blob a" />
           <span className="aurora-blob b" />
           <span className="aurora-blob c" />
           <span className="aurora-blob d" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,#03040b_100%)] opacity-70" />
-        </div>
+        </motion.div>
+        {/* same grid as the rest of the page, so the hero background matches */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
 
         {/* headline block */}
         <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[11vh] text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 14 }} className="float-y mb-6 flex h-16 w-16 items-center justify-center rounded-[1.4rem] border border-white/20 bg-white/10 shadow-[0_20px_50px_rgba(56,189,248,0.3)] backdrop-blur-xl">
-            <Image src="/logo-transparent.png" alt="Aartiq" width={40} height={40} className="h-10 w-10 object-contain" priority />
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 14 }} className="float-y mb-6 flex h-16 w-16 items-center justify-center">
+            <Image src="/logo-transparent.png" alt="Aartiq" width={40} height={40} className="h-12 w-12 object-contain drop-shadow-[0_14px_34px_rgba(56,189,248,0.45)]" priority />
           </motion.div>
 
-          <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-sky-300">
-            Aartiq™ · {versionLabel}
-          </motion.span>
-
           <h1 className="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1.02] tracking-tight text-white">
-            {HEADLINE.map((w, i) => (
-              <motion.span
-                key={w}
-                initial={{ opacity: 0, y: 36, filter: "blur(12px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ delay: 0.2 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className={`mr-[0.25em] inline-block ${i === HEADLINE.length - 1 ? "shine-text bg-[linear-gradient(90deg,#38bdf8,#818cf8,#c084fc,#38bdf8)] bg-clip-text text-transparent" : ""}`}
-              >
-                {w}
-              </motion.span>
-            ))}
+            <WordReveal text={HEADLINE.join(" ")} delay={0.2} stagger={0.1} shineLast />
           </h1>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-5 max-w-2xl text-base text-white/60 sm:text-lg">
@@ -218,10 +222,12 @@ export function ScrollScene({ versionLabel }: { versionLabel: string }) {
 
         {/* 3D stage */}
         <div className="absolute inset-0 z-10" style={{ perspective: 1800 }}>
-          <motion.div style={{ x: "-50%", y, scale, rotateX, transformOrigin: "50% 0%" }} className="absolute left-1/2 top-[18vh] w-[min(92vw,1180px)] [transform-style:preserve-3d]">
+          <motion.div style={{ x: "-50%", y, z, scale, rotateX, rotateY, rotateZ, filter, transformOrigin: "50% 0%" }} className="absolute left-1/2 top-[18vh] w-[min(92vw,1180px)] select-none will-change-transform [transform-style:preserve-3d]">
             <motion.div style={{ rotateX: tiltX, rotateY: tiltY }} className="relative [transform-style:preserve-3d]">
               <motion.div style={{ opacity: glow }} className="absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.55),rgba(56,189,248,0.25)_45%,transparent_70%)] blur-3xl" />
-              <AppWindow />
+              <motion.div style={{ opacity: imgOpacity }}>
+                <AppWindow />
+              </motion.div>
             </motion.div>
           </motion.div>
           {!reduce && LOOP_CARDS.map((c) => <FloatCard key={c.label} p={p} item={c} />)}

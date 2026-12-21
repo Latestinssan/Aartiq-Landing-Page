@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -48,6 +48,8 @@ import {
   ShieldAlert,
   FolderLock,
   Play,
+  Laptop,
+  Tablet,
 } from "lucide-react";
 import { auth } from "@/lib/firebase";
 import { signInWithPopup, GoogleAuthProvider, signOut } from "firebase/auth";
@@ -301,6 +303,7 @@ const AuthModal = ({ onClose, user }: { onClose: () => void, user: any }) => {
 import { Navbar } from "@/components/Navbar";
 import { ScrollScene } from "@/components/ScrollScene";
 import { TechMarquee, LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
+import { ScrollProgress } from "@/components/AnimatedText";
 
 const faqs = [
   {
@@ -633,6 +636,110 @@ function DemoCard({ tag, title, body, href, cta }: { tag: string; title: string;
   );
 }
 
+/* ---------- Download platform cards + store badges ---------- */
+type PlatformId = "windows" | "macos" | "linux" | "android" | "ios";
+
+type PlatformMeta = {
+  id: PlatformId;
+  name: string;
+  pill: string;
+  icon: typeof Monitor;
+  desc: string;
+  points: string[];
+  card: string;
+  pillClass: string;
+  iconClass: string;
+  linkClass: string;
+  fallback: { href: string; label: string };
+};
+
+const PLATFORMS: PlatformMeta[] = [
+  {
+    id: "windows",
+    name: "Windows",
+    pill: "Windows 10+",
+    icon: Monitor,
+    desc: "Full desktop browser with the permission-gated AI agent.",
+    points: [".EXE installer", "Microsoft Store listing", "Background task scheduling"],
+    card: "border-blue-500/30 hover:border-blue-400/60",
+    pillClass: "border-blue-500/20 bg-blue-500/10 text-blue-400",
+    iconClass: "from-blue-500/30 to-sky-400/20 text-blue-200",
+    linkClass: "hover:border-blue-400/40 hover:text-blue-200",
+    fallback: { href: "https://apps.microsoft.com/detail/9nd6wg2rp7cm", label: "Microsoft Store" },
+  },
+  {
+    id: "macos",
+    name: "macOS",
+    pill: "macOS 12+",
+    icon: Laptop,
+    desc: "Native build for Apple Silicon and Intel Macs.",
+    points: ["Apple Silicon & Intel", "Homebrew cask", "Menu-bar agent"],
+    card: "border-violet-500/30 hover:border-violet-400/60",
+    pillClass: "border-violet-500/20 bg-violet-500/10 text-violet-300",
+    iconClass: "from-violet-500/30 to-fuchsia-400/20 text-violet-200",
+    linkClass: "hover:border-violet-400/40 hover:text-violet-200",
+    fallback: { href: "https://github.com/Latestinssan/homebrew-aartiq", label: "Install with Homebrew" },
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    pill: "Linux",
+    icon: Terminal,
+    desc: "AppImage and DEB packages for common desktops.",
+    points: [".AppImage", ".deb package", "X11 & Wayland"],
+    card: "border-amber-500/30 hover:border-amber-400/60",
+    pillClass: "border-amber-500/20 bg-amber-500/10 text-amber-400",
+    iconClass: "from-amber-500/30 to-orange-400/20 text-amber-200",
+    linkClass: "hover:border-amber-400/40 hover:text-amber-200",
+    fallback: { href: "https://github.com/Latestinssan/Aartiq/releases", label: "GitHub Releases" },
+  },
+  {
+    id: "android",
+    name: "Android",
+    pill: "Android 8+",
+    icon: Smartphone,
+    desc: "Companion app for remote control, sync and notifications.",
+    points: ["Universal APK", "Remote control", "Push notifications"],
+    card: "border-emerald-500/30 hover:border-emerald-400/60",
+    pillClass: "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
+    iconClass: "from-emerald-500/30 to-teal-400/20 text-emerald-200",
+    linkClass: "hover:border-emerald-400/40 hover:text-emerald-200",
+    fallback: { href: "https://github.com/Latestinssan/Aartiq/releases", label: "GitHub Releases" },
+  },
+  {
+    id: "ios",
+    name: "iOS",
+    pill: "iOS 17+",
+    icon: Tablet,
+    desc: "Sideload through AltStore; signed with your own Apple ID.",
+    points: ["AltStore source", "Unsigned IPA", "No shared profile"],
+    card: "border-pink-500/30 hover:border-pink-400/60",
+    pillClass: "border-pink-500/20 bg-pink-500/10 text-pink-300",
+    iconClass: "from-pink-500/30 to-rose-400/20 text-pink-200",
+    linkClass: "hover:border-pink-400/40 hover:text-pink-200",
+    fallback: { href: "/altstore", label: "Add to AltStore" },
+  },
+];
+
+function StoreBadge({ href, small, strong, icon }: { href: string; small: string; strong: string; icon: ReactNode }) {
+  const className =
+    "inline-flex h-14 min-w-[164px] items-center gap-2.5 rounded-[10px] border border-slate-600 bg-[#101722] px-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-[0_14px_34px_-14px_rgba(0,229,255,0.5)]";
+  const inner = (
+    <>
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center">{icon}</span>
+      <span className="leading-tight">
+        <span className="block text-[10px] text-slate-300">{small}</span>
+        <span className="block text-[17px] font-bold">{strong}</span>
+      </span>
+    </>
+  );
+  return href.startsWith("/") ? (
+    <Link href={href} className={className}>{inner}</Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{inner}</a>
+  );
+}
+
 export default function Home() {
   const [showAuth, setShowAuth] = useState(false);
   const [user, setUser] = useState<any>(null);
@@ -669,7 +776,7 @@ export default function Home() {
   }));
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#03040b] font-outfit text-white selection:bg-sky-500/30">
+    <div className="relative min-h-screen overflow-x-clip bg-[#03040b] font-outfit text-white selection:bg-sky-500/30">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-[10%] left-1/2 aspect-square w-[120vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.15)_0%,transparent_70%)] blur-[100px]" />
         <div className="absolute top-[20%] -left-[10%] aspect-square w-[50vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.1)_0%,transparent_60%)] blur-[80px]" />
@@ -680,12 +787,13 @@ export default function Home() {
       </div>
 
       <Navbar onOpenAuth={() => setShowAuth(true)} user={user} />
+      <ScrollProgress />
 
       <AnimatePresence>
         {showAuth && <AuthModal onClose={() => setShowAuth(false)} user={user} />}
       </AnimatePresence>
 
-      <ScrollScene versionLabel={isGitHubRelease(latestRelease) ? `v${latestRelease.tag_name.replace(/^v/i, '')}` : version ? `v${version} ${channel}` : "..."} />
+      <ScrollScene />
       <main className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-16">
 
         {/* 1. HERO */}
@@ -1176,44 +1284,116 @@ export default function Home() {
 
         {/* DOWNLOADS */}
         <section id="downloads" className="py-24 sm:py-40 scroll-mt-24">
-           <div className="mb-24 flex flex-col items-center justify-between gap-10 md:flex-row">
-              <h2 className="text-5xl font-black uppercase tracking-tighter sm:text-6xl lg:text-8xl">
-                 Downloads
-              </h2>
-              <div className="text-right">
-                  <p className="text-[10px] font-black uppercase tracking-[0.5em] text-sky-400 mb-2">Build</p>
-                  <p className="text-2xl font-black">{latestRelease?.tag_name || (version ? `v${version} ${channel}` : '...')}</p>
+          <div className="mb-16 flex flex-col items-center justify-between gap-10 md:flex-row">
+            <div>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/5 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-sky-400">
+                <Download size={14} /> Downloads
               </div>
-           </div>
-           <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-5">
-              {downloadLinks.length > 0 ? downloadLinks.map((item, i) => (
-                <motion.a
-                  key={item.label}
-                  href={item.link}
-                  initial={{ opacity: 0, y: 20 }}
+              <h2 className="text-5xl font-black uppercase tracking-tighter sm:text-6xl lg:text-8xl">Five Platforms</h2>
+            </div>
+            <div className="text-right">
+              <p className="mb-2 text-[10px] font-black uppercase tracking-[0.5em] text-sky-400">Build</p>
+              <p className="text-2xl font-black">{latestRelease?.tag_name || (version ? `v${version} ${channel}` : "...")}</p>
+            </div>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+            {PLATFORMS.map((pf, i) => {
+              const Icon = pf.icon;
+              const links = downloadLinks.filter((l) => l.platform === pf.id);
+              const buildLabel = latestRelease?.tag_name || (version ? `v${version}` : "");
+              return (
+                <motion.article
+                  key={pf.id}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="group relative h-72 flex flex-col justify-between rounded-[50px] border border-white/5 bg-[#0a0c10]/40 p-10 transition-all hover:bg-white/5 hover:-translate-y-2"
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ delay: i * 0.07, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  className={`glass-card flex h-full flex-col justify-between rounded-3xl border p-7 ${pf.card}`}
                 >
                   <div>
-                    <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-white/40 ring-1 ring-white/10 transition-colors group-hover:text-sky-400 group-hover:ring-sky-500/30">
-                       <item.icon size={28} />
+                    <div className="mb-6 flex items-center justify-between gap-2">
+                      <span className={`rounded-full border px-3 py-1 text-[10px] font-bold ${pf.pillClass}`}>{pf.pill}</span>
+                      <span className="truncate font-mono text-[10px] text-white/35">{buildLabel}</span>
                     </div>
-                    <h3 className="mb-3 text-xl font-black uppercase tracking-[0.2em]">{item.label}</h3>
-                    <p className="mb-2 text-[10px] font-black uppercase tracking-[0.3em] text-sky-400/70">{item.arch}</p>
-                    <p className="text-[11px] text-white/20 font-medium truncate max-w-full">{item.file}</p>
+                    <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${pf.iconClass}`}>
+                      <Icon size={24} />
+                    </div>
+                    <h3 className="mb-2 text-2xl font-black tracking-tight text-white">{pf.name}</h3>
+                    <p className="mb-6 text-sm leading-relaxed text-white/45">{pf.desc}</p>
+                    <ul className="mb-8 space-y-2 text-xs text-white/55">
+                      {pf.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2">
+                          <CheckCircle2 size={12} className="shrink-0 text-cyan-400/70" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </motion.a>
-              )) : (
-                [1,2,3,4].map((i) => (
-                   <div key={i} className="animate-pulse rounded-[50px] border border-white/5 bg-white/5 p-10 h-72" />
-                ))
-              )}
-             </div>
-             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 flex justify-center">
-              <div dangerouslySetInnerHTML={{ __html: `<ms-store-badge productid="9nd6wg2rp7cm" productname="Aartiq" window-mode="direct" theme="dark" size="large" language="en-gb" animation="on"></ms-store-badge>` }} />
-            </motion.div>
+                  <div className="space-y-2">
+                    {links.length > 0 ? (
+                      links.map((l) => (
+                        <a key={l.key} href={l.link} className={`flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-bold text-white/70 transition ${pf.linkClass}`}>
+                          <span className="truncate">{l.arch}</span>
+                          <span aria-hidden>↓</span>
+                        </a>
+                      ))
+                    ) : pf.fallback.href.startsWith("/") ? (
+                      <Link href={pf.fallback.href} className={`flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-bold text-white/70 transition ${pf.linkClass}`}>
+                        <span>{pf.fallback.label}</span>
+                        <span aria-hidden>→</span>
+                      </Link>
+                    ) : (
+                      <a href={pf.fallback.href} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-bold text-white/70 transition ${pf.linkClass}`}>
+                        <span>{pf.fallback.label}</span>
+                        <span aria-hidden>→</span>
+                      </a>
+                    )}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
+            <StoreBadge
+              href="https://apps.microsoft.com/detail/9nd6wg2rp7cm"
+              small="Get it from"
+              strong="Microsoft Store"
+              icon={
+                <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
+                  <path fill="#f25022" d="M2 2h9v9H2z" />
+                  <path fill="#7fba00" d="M13 2h9v9h-9z" />
+                  <path fill="#00a4ef" d="M2 13h9v9H2z" />
+                  <path fill="#ffb900" d="M13 13h9v9h-9z" />
+                </svg>
+              }
+            />
+            <StoreBadge href="https://github.com/Latestinssan/Aartiq/releases" small="Download from" strong="GitHub Releases" icon={<Github size={26} />} />
+            <StoreBadge
+              href="/altstore"
+              small="Add source in"
+              strong="AltStore"
+              icon={
+                <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
+                  <rect x="3" y="3" width="18" height="18" rx="5" fill="#7C4DFF" />
+                  <path d="M12 6.5v7.5m-3.5-3.5L12 14l3.5-3.5M8 17.5h8" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              }
+            />
+            <StoreBadge
+              href="https://github.com/Latestinssan/homebrew-aartiq"
+              small="Install with"
+              strong="Homebrew"
+              icon={
+                <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
+                  <path fill="#FBBF24" d="M6 3h9v18H6z" />
+                  <path fill="#F59E0B" d="M15 8h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3v-2h3v-3h-3z" />
+                  <path fill="#fff" d="M7.5 6h6v2h-6z" />
+                </svg>
+              }
+            />
+          </div>
           </section>
 
         {/* LICENSE */}
@@ -1261,7 +1441,7 @@ export default function Home() {
         <ClosingCta />
 
         {/* FOOTER */}
-        <footer className="border-t border-white/5 pt-40 pb-20">
+        <footer className="pt-24 pb-20">
            <div className="grid gap-20 sm:grid-cols-2 lg:grid-cols-5">
                <div className="lg:col-span-2">
                   <div className="mb-10 flex items-center gap-4">
