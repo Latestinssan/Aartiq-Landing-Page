@@ -116,6 +116,36 @@ html {
 .float-y { animation: float-y 6s ease-in-out infinite; }
 @keyframes float-y { 50% { transform: translateY(-8px); } }
 
+/* ---------- Site-wide blur reveal (mirrors the Aavija data-fx system) ---------- */
+.fx-reveal {
+  opacity: 0;
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.8, 0.25, 1) var(--fx-d, 0ms),
+    filter 0.9s cubic-bezier(0.22, 0.8, 0.25, 1) var(--fx-d, 0ms),
+    transform 0.9s cubic-bezier(0.22, 0.8, 0.25, 1) var(--fx-d, 0ms);
+}
+.fx-reveal:not(.fx-in) {
+  filter: blur(14px);
+  transform: translateY(26px);
+}
+.glass-card.fx-reveal:not(.fx-in),
+[class*="rounded-[40px]"].fx-reveal:not(.fx-in),
+[class*="rounded-[50px]"].fx-reveal:not(.fx-in),
+[class*="rounded-[60px]"].fx-reveal:not(.fx-in),
+[class*="rounded-[36px]"].fx-reveal:not(.fx-in),
+[class*="rounded-[3rem]"].fx-reveal:not(.fx-in) {
+  filter: blur(12px);
+  transform: translateY(46px) scale(0.97);
+}
+.fx-reveal.fx-in {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob, .marquee, .shine-text, .float-y { animation: none; }
+  .fx-reveal { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
 }

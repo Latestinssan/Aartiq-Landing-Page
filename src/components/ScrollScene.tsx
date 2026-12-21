@@ -145,16 +145,16 @@ export function ScrollScene() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.35 });
 
-  const rotateX = useTransform(p, [0, 0.62], [reduce ? 0 : 62, 0]);
+  const rotateX = useTransform(p, [0, 0.62], [reduce ? 0 : 72, 0]);
   const rotateY = useTransform(p, [0, 0.62], [reduce ? 0 : -9, 0]);
   const rotateZ = useTransform(p, [0, 0.62], [reduce ? 0 : 3, 0]);
-  const scale = useTransform(p, [0, 0.62], [reduce ? 1 : 0.66, 1]);
-  const y = useTransform(p, [0, 0.62], [reduce ? "44vh" : "62vh", reduce ? "44vh" : "-10vh"]);
-  const z = useTransform(p, [0, 0.62], [reduce ? 0 : -260, 0]);
-  const blur = useTransform(p, [0, 0.34, 0.62], [reduce ? 0 : 7, 3, 0]);
+  const scale = useTransform(p, [0, 0.62], [reduce ? 1 : 0.55, 1]);
+  const y = useTransform(p, [0, 0.62], [reduce ? "44vh" : "78vh", reduce ? "44vh" : "-10vh"]);
+  const z = useTransform(p, [0, 0.62], [reduce ? 0 : -320, 0]);
+  const blur = useTransform(p, [0, 0.34, 0.62], [reduce ? 0 : 9, 3, 0]);
   const filter = useTransform(blur, (b) => `blur(${b}px)`);
   const glow = useTransform(p, [0, 0.55], [0.2, 0.95]);
-  const imgOpacity = useTransform(p, [0, 0.3], [0.55, 1]);
+  const imgOpacity = useTransform(p, [0, 0.12, 0.32], [0, 0.55, 1]);
   const auroraY = useTransform(p, [0, 1], ["0%", "-16%"]);
   const textOpacity = useTransform(p, [0, 0.22], [1, reduce ? 1 : 0]);
   const textY = useTransform(p, [0, 0.22], [0, reduce ? 0 : -70]);

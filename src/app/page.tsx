@@ -50,6 +50,9 @@ import {
   Play,
   Laptop,
   Tablet,
+  Linkedin,
+  Instagram,
+  Youtube,
 } from "lucide-react";
 import { auth } from "@/lib/firebase";
 import { signInWithPopup, GoogleAuthProvider, signOut } from "firebase/auth";
@@ -303,7 +306,7 @@ const AuthModal = ({ onClose, user }: { onClose: () => void, user: any }) => {
 import { Navbar } from "@/components/Navbar";
 import { ScrollScene } from "@/components/ScrollScene";
 import { TechMarquee, LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
-import { ScrollProgress } from "@/components/AnimatedText";
+import { ScrollProgress, SiteFx } from "@/components/AnimatedText";
 
 const faqs = [
   {
@@ -788,6 +791,7 @@ export default function Home() {
 
       <Navbar onOpenAuth={() => setShowAuth(true)} user={user} />
       <ScrollProgress />
+      <SiteFx />
 
       <AnimatePresence>
         {showAuth && <AuthModal onClose={() => setShowAuth(false)} user={user} />}
@@ -1441,64 +1445,49 @@ export default function Home() {
         <ClosingCta />
 
         {/* FOOTER */}
-        <footer className="pt-24 pb-20">
-           <div className="grid gap-20 sm:grid-cols-2 lg:grid-cols-5">
-               <div className="lg:col-span-2">
-                  <div className="mb-10 flex items-center gap-4">
-                     <div className="relative flex h-12 w-12 items-center justify-center">
-                       <Image src="/logo-transparent.png" alt="Aartiq Logo" width={48} height={48} className="h-full w-full object-contain" />
-                     </div>
-                     <span className="text-2xl font-black uppercase tracking-tighter">Aartiq</span>
-                  </div>
-                 <p className="max-w-md text-lg font-medium leading-relaxed text-white/30">
-                      An open-source browser with an AI assistant for workflow automation, document generation, and background task scheduling.
-                 </p>
-               </div>
-               <div>
-                   <p className="mb-8 text-[11px] font-black uppercase tracking-[0.5em] text-white/40">Source Code</p>
-                   <ul className="space-y-5 text-xs font-black uppercase tracking-widest text-white/40">
-                      <li><a href="https://github.com/Latestinssan/Aartiq/tree/main/aartiq-browser" target="_blank" className="hover:text-sky-400 transition">aartiq-browser/</a></li>
-                     <li><a href="https://github.com/Latestinssan/Aartiq/tree/main/aartiq-browser/src/lib" target="_blank" className="hover:text-sky-400 transition">src/lib/</a></li>
-                     <li><a href="https://github.com/Latestinssan/Aartiq/tree/main/aartiq-browser/src/components" target="_blank" className="hover:text-sky-400 transition">src/components/</a></li>
-                     <li><a href="https://github.com/Latestinssan/Aartiq/tree/main/aartiq-browser/src/lib/native-panels" target="_blank" className="hover:text-sky-400 transition">native-panels/</a></li>
-                     <li><a href="https://github.com/Latestinssan/Aartiq/tree/main/flutter_browser_app" target="_blank" className="hover:text-sky-400 transition">flutter_browser_app/</a></li>
-                  </ul>
-               </div>
-               <div>
-                   <p className="mb-8 text-[11px] font-black uppercase tracking-[0.5em] text-white/40">Ecosystem</p>
-                  <ul className="space-y-5 text-xs font-black uppercase tracking-widest text-white/40">
-                     <li><a href="#" className="hover:text-sky-400 transition">Aartiq Web Client</a></li>
-                     <li><a href="#" className="hover:text-sky-400 transition">Raycast Extension</a></li>
-                     <li><a href="#" className="hover:text-sky-400 transition">Mobile Verifier</a></li>
-                  </ul>
-               </div>
-               <div>
-                   <p className="mb-8 text-[11px] font-black uppercase tracking-[0.5em] text-white/40">Support</p>
-                  <ul className="space-y-5 text-xs font-black uppercase tracking-widest text-white/40">
-                     <li><a href="/docs" className="hover:text-sky-400 transition">Documentation</a></li>
-                     <li><a href="/privacy" className="hover:text-sky-400 transition">Privacy Policy</a></li>
-                     <li><a href="/account-deletion" className="hover:text-sky-400 transition">Account Deletion</a></li>
-                     <li><a href="https://github.com/Latestinssan/Aartiq/security" className="hover:text-sky-400 transition">Security</a></li>
-                  </ul>
-               </div>
-           </div>
-           <div className="mt-40 flex flex-col items-center justify-between gap-10 border-t border-white/5 pt-20 md:flex-row">
-               <div className="flex flex-col gap-2">
-                   <p className="text-xs font-black uppercase tracking-[0.5em] text-white/30">© 2026 Latestinssan. Aartiq™ is a trademark of Latestinssan.</p>
-                  <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.3em]">
-                    Built by <span className="text-white/20">Latestinssan</span> — v{version || '...'}
-                  </p>
-               </div>
-               <div className="flex items-center gap-10">
-                  <a href="https://github.com/Latestinssan/Aartiq" aria-label="Aartiq on GitHub" className="text-white/40 hover:text-white transition transform hover:scale-110"><Github size={24} /></a>
-                  <a href="https://www.producthunt.com/products/aartiq?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-aartiq" target="_blank" rel="noopener noreferrer" aria-label="Aartiq on Product Hunt">
-                    <img alt="Aartiq - For Questions That Matter | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1233199&amp;theme=dark&amp;t=1787761147836" />
-                  </a>
-                   <div className="flex h-12 px-6 items-center rounded-2xl bg-white/5 text-[10px] font-black uppercase tracking-[0.3em] text-white/30 ring-1 ring-white/10">
-                     v{latestRelease?.tag_name?.replace('v', '') || version || '...'}
-                   </div>
-               </div>
-           </div>
+        <footer className="mt-24 flex flex-col gap-10 border-t border-white/5 py-12 text-xs text-white/40">
+          <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
+            <div className="flex items-center gap-3">
+              <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />
+              <span className="text-sm font-bold text-white/70">Aartiq™</span>
+              <span className="hidden text-white/30 sm:inline">• Built by Latestinssan</span>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-semibold">
+              <Link href="/features" className="transition hover:text-sky-400">Features</Link>
+              <Link href="/downloads" className="transition hover:text-sky-400">Downloads</Link>
+              <Link href="/docs" className="transition hover:text-sky-400">Docs</Link>
+              <Link href="/altstore" className="transition hover:text-sky-400">AltStore</Link>
+              <Link href="/privacy" className="transition hover:text-sky-400">Privacy</Link>
+              <Link href="/account-deletion" className="transition hover:text-sky-400">Account Deletion</Link>
+              <a href="https://github.com/Latestinssan/Aartiq/security" className="transition hover:text-sky-400">Security</a>
+            </nav>
+
+            <nav aria-label="Social media" className="flex items-center gap-4">
+              <a href="https://github.com/Latestinssan/Aartiq" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition hover:text-white">
+                <Github size={18} />
+              </a>
+              <a href="https://x.com/latestinssan" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="transition hover:text-white">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
+                  <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.8L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/latestinssan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition hover:text-sky-400">
+                <Linkedin size={18} />
+              </a>
+              <a href="https://www.instagram.com/latestinssan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="transition hover:text-pink-400">
+                <Instagram size={18} />
+              </a>
+              <a href="https://www.youtube.com/@latestinssan" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="transition hover:text-red-400">
+                <Youtube size={18} />
+              </a>
+            </nav>
+          </div>
+
+          <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-[10px] font-bold uppercase tracking-[0.3em] text-white/25 sm:flex-row">
+            <p>© 2026 Latestinssan. Aartiq™ is a trademark of Latestinssan.</p>
+            <p className="font-mono">v{latestRelease?.tag_name?.replace("v", "") || version || "..."}</p>
+          </div>
         </footer>
 
       </main>

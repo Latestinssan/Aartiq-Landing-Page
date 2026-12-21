@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useEffect } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -76,4 +77,55 @@ export function ScrollProgress() {
       className="fixed inset-x-0 top-0 z-[100] h-[3px] origin-left bg-gradient-to-r from-sky-400 via-violet-500 to-pink-500 shadow-[0_0_14px_rgba(56,189,248,0.7)]"
     />
   );
+}
+
+/**
+ * Site-wide blur reveal, modelled on the Aavija `data-fx` system.
+ * Elements that start below the fold get a blur + lift that clears as they
+ * enter the viewport. Nothing is hidden until this runs, so content stays
+ * visible without JS.
+ */
+export function SiteFx() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const selector = [
+      "main h2",
+      "main h3",
+      ".glass-card",
+      'main [class*="rounded-[40px]"]',
+      'main [class*="rounded-[50px]"]',
+      'main [class*="rounded-[60px]"]',
+      'main [class*="rounded-[36px]"]',
+      'main [class*="rounded-[3rem]"]',
+      "main footer",
+    ].join(",");
+
+    const els = Array.from(document.querySelectorAll<HTMLElement>(selector));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fx-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    els.forEach((el, i) => {
+      if (el.classList.contains("fx-reveal")) return;
+      const rect = el.getBoundingClientRect();
+      // Only arm elements that start below the fold, so nothing flashes on load.
+      if (rect.top <= window.innerHeight * 0.85) return;
+      el.classList.add("fx-reveal");
+      el.style.setProperty("--fx-d", `${(i % 5) * 70}ms`);
+      io.observe(el);
+    });
+
+    return () => io.disconnect();
+  }, []);
+
+  return null;
 }

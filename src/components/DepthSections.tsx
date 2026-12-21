@@ -181,7 +181,7 @@ export function ClosingCta() {
     <section ref={ref} className="relative left-1/2 mt-24 w-screen -translate-x-1/2" style={{ perspective: 1400 }}>
       <motion.div
         style={{ rotateX, transformOrigin: "50% 100%" }}
-        className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#05060d_0%,#03040b_100%)] px-6 py-28 text-center sm:py-36"
+        className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#05060d_0%,#03040b_100%)] px-6 py-40 text-center sm:py-56"
       >
         <div className="pointer-events-none absolute inset-0">
           <span className="aurora-blob a" />
