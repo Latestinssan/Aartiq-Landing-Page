@@ -58,7 +58,6 @@ interface GitHubStats {
   open_issues: number;
   contributors: number;
   pull_requests: number;
-  downloads: number;
 }
 
 const EMPTY_GITHUB_STATS: GitHubStats = {
@@ -67,7 +66,6 @@ const EMPTY_GITHUB_STATS: GitHubStats = {
   open_issues: 0,
   contributors: 0,
   pull_requests: 0,
-  downloads: 0,
 };
 
 const featureHighlights = [
@@ -301,6 +299,8 @@ const AuthModal = ({ onClose, user }: { onClose: () => void, user: any }) => {
 };
 
 import { Navbar } from "@/components/Navbar";
+import { ScrollScene } from "@/components/ScrollScene";
+import { TechMarquee, LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
 
 const faqs = [
   {
@@ -685,96 +685,27 @@ export default function Home() {
         {showAuth && <AuthModal onClose={() => setShowAuth(false)} user={user} />}
       </AnimatePresence>
 
+      <ScrollScene versionLabel={isGitHubRelease(latestRelease) ? `v${latestRelease.tag_name.replace(/^v/i, '')}` : version ? `v${version} ${channel}` : "..."} />
       <main className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-16">
 
         {/* 1. HERO */}
-        <section className="flex min-h-screen flex-col items-center justify-center pt-32 pb-20 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 flex items-center gap-3 rounded-full border border-white/5 bg-white/5 px-5 py-2"
-          >
-            <div className="flex h-2 w-2 rounded-full bg-sky-500 animate-ping" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-sky-400">
-              {isGitHubRelease(latestRelease) ? `v${latestRelease.tag_name.replace(/^v/i, '')}` : version ? `v${version} ${channel}` : "..."}
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="max-w-6xl text-6xl font-black uppercase leading-[0.9] tracking-tighter text-white sm:text-8xl lg:text-[10rem]"
-          >
-            Aartiq™
-            <span className="mt-4 block bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-              For Questions That Matter.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18 }}
-            className="mt-14 max-w-3xl text-xl font-medium leading-relaxed text-white/50 sm:text-2xl"
-          >
-            “The most important question isn't what you ask AI. It's what AI asks you before it acts.”
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.24 }}
-            className="mt-8 max-w-3xl text-base font-medium leading-relaxed text-white/40 sm:text-lg"
-          >
-            Aartiq™ is an open-source AI browser that plans tasks, explains non-trivial actions, requests permission when required, and executes through controlled capabilities.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.36 }}
-            className="mt-8 inline-flex items-center gap-3 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-6 py-3 font-mono text-xs font-black uppercase tracking-[0.25em] text-cyan-300"
-          >
-            <span>Plan</span><span className="text-cyan-500/50">→</span>
-            <span>Explain</span><span className="text-cyan-500/50">→</span>
-            <span className="text-cyan-400">Ask</span><span className="text-cyan-500/50">→</span>
-            <span>Execute</span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.44 }}
-            className="mt-16 flex flex-wrap items-center justify-center gap-6"
-          >
-            <Link href="/downloads" className="group flex items-center gap-4 rounded-[2.5rem] bg-white px-12 py-7 text-sm font-black uppercase tracking-[0.2em] text-black transition hover:bg-sky-400 hover:text-white">
-              Download <ArrowRight className="transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link href="/docs" className="flex items-center gap-4 rounded-[2.5rem] border border-white/10 bg-white/5 px-12 py-7 text-sm font-black uppercase tracking-[0.2em] text-white transition hover:bg-white/10">
-              Documentation
-            </Link>
-            <Link href="/mcp-settings" className="flex items-center gap-4 rounded-[2.5rem] border border-sky-500/20 bg-sky-500/5 px-12 py-7 text-sm font-black uppercase tracking-[0.2em] text-sky-400 transition hover:bg-sky-500/20">
-              <Cpu size={18} /> MCP Setup
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="mt-28 grid w-full max-w-4xl grid-cols-2 gap-5 sm:grid-cols-4"
-          >
-            {metrics.map((metric, i) => (
-              <div key={metric.label} className="group relative min-w-0 overflow-hidden rounded-[36px] border border-white/5 bg-white/5 p-6 text-left transition hover:bg-white/10 sm:p-9">
-                <div className="absolute -right-6 -top-6 opacity-[0.02] transition-transform group-hover:scale-125">
-                   <Zap size={120} />
-                </div>
-                <p className="mb-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/40">{metric.label}</p>
-                <p className="break-words text-2xl font-black leading-tight text-sky-400 sm:text-3xl lg:text-4xl">{metric.value}</p>
-              </div>
+        <section className="pb-10">
+          <TechMarquee />
+          <div className="mx-auto mt-6 grid w-full max-w-4xl grid-cols-2 gap-5 sm:grid-cols-4">
+            {metrics.map((m: any, i: number) => (
+              <motion.div
+                key={m.label}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center backdrop-blur"
+              >
+                <p className="text-3xl font-semibold text-white">{m.value}</p>
+                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">{m.label}</p>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
         </section>
 
         <Boundary />
@@ -809,20 +740,7 @@ export default function Home() {
         <Boundary />
 
         {/* 3. THE AARTIQ LOOP */}
-        <section id="loop" className="py-24 sm:py-40 scroll-mt-24">
-          <div className="mb-8 text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/5 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-purple-400">
-              <Bot size={14} /> The Aartiq Loop
-            </div>
-            <h2 className="text-4xl font-black uppercase tracking-tighter sm:text-6xl">
-              Understand → Plan → Explain → <span className="text-cyan-400">Ask</span> → Execute → Result
-            </h2>
-          </div>
-          <ActionWorkflow />
-          <p className="mx-auto mt-10 max-w-xl text-center text-sm font-medium text-white/40">
-            The only phase that can slow the whole system is <span className="text-cyan-400 font-bold">Ask</span>. That is intentional.
-          </p>
-        </section>
+        <LoopStack />
 
         <Boundary />
 
@@ -1048,9 +966,8 @@ export default function Home() {
                   </Link>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-5">
                  {[
-                    { icon: Download, label: "Downloads", value: githubStats.downloads, color: "text-cyan-400" },
                     { icon: Star, label: "Stars", value: githubStats.stars, color: "text-amber-400" },
                     { icon: Users, label: "Contributors", value: githubStats.contributors, color: "text-sky-400" },
                     { icon: GitPullRequest, label: "Pull Requests", value: githubStats.pull_requests, color: "text-purple-400" },
@@ -1085,24 +1002,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featureHighlights.map((feature, i) => (
-              <motion.div
-                key={feature.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group relative rounded-[45px] border border-white/5 bg-[#0a0c10]/50 p-12 transition-all hover:bg-[#0a0c10]/80 hover:border-white/10"
-              >
-                <div className={`mb-10 flex h-20 w-20 items-center justify-center rounded-[2rem] bg-gradient-to-br ${feature.color} text-white shadow-2xl`}>
-                  <feature.icon size={36} />
-                </div>
-                <h3 className="mb-5 text-2xl font-black uppercase tracking-[0.1em] text-white leading-tight">{feature.name}</h3>
-                <p className="text-base font-medium leading-relaxed text-white/40">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
+          <FeatureTiles items={featureHighlights as any} />
         </section>
 
         <Boundary />
@@ -1357,6 +1257,8 @@ export default function Home() {
         </section>
 
         <Boundary />
+
+        <ClosingCta />
 
         {/* FOOTER */}
         <footer className="border-t border-white/5 pt-40 pb-20">
