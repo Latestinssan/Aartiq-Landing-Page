@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { APP_INFO } from "@/lib/version";
 import { Github } from "lucide-react";
 
@@ -34,22 +33,11 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
             : "rounded-2xl bg-transparent"
         }`}
       >
-        <Link href="/" className="group flex items-center gap-3 cursor-pointer">
-          <Image
-            src="/logo-transparent.png"
-            alt={`${APP_INFO.name} Logo`}
-            width={44}
-            height={44}
-            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            priority
-          />
-          <span className="flex flex-col">
-            <span className="text-xl font-black leading-none tracking-tight">
-              {APP_INFO.name}
-              <span className="ml-0.5 align-super text-[0.5em] font-bold text-sky-300/80">™</span>
-            </span>
-            <span className="mt-1 text-[9px] font-bold uppercase tracking-widest text-sky-400/60">
-              For Questions That Matter
+        <Link href="/" className="group flex items-center cursor-pointer">
+          <span className="shine-text bg-[linear-gradient(90deg,#b7ade6,#6a66f4,#5f7ae8,#b7ade6)] bg-clip-text text-2xl font-black leading-none tracking-tight text-transparent">
+            {APP_INFO.name}
+            <span className="shine-text ml-0.5 inline-block bg-[linear-gradient(90deg,#b7ade6,#6a66f4,#5f7ae8,#b7ade6)] bg-clip-text align-super text-[0.5em] font-bold text-transparent">
+              ™
             </span>
           </span>
         </Link>
