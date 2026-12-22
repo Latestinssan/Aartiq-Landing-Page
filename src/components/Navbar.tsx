@@ -44,13 +44,10 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
 
         <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => {
-            const isDocs = item.label === "Docs";
             const active = !item.external && pathname === item.href;
-            const className = `relative text-sm font-semibold transition-colors after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:transition-transform hover:after:scale-x-100 ${
-              isDocs
-                ? "text-cyan-300 after:bg-gradient-to-r after:from-sky-400 after:to-violet-500 hover:text-cyan-200"
-                : "text-white after:bg-white hover:text-white"
-            } ${active ? "after:scale-x-100" : ""}`;
+            const className = `relative text-sm font-semibold text-white transition-colors after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-white after:transition-transform hover:text-white hover:after:scale-x-100 ${
+              active ? "after:scale-x-100" : ""
+            }`;
             return item.external ? (
               <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
                 {item.label}
