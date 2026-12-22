@@ -77,7 +77,7 @@ export function Diary() {
               My diary
               <span className="mt-3 text-[0.42em] text-[#7fd3ea]">please ask first</span>
             </div>
-            <div className={`${face} [transform:rotateY(180deg)]`} />
+            <div className={`${face} [border-radius:32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
           </div>
           {PAGES.map(([step, line], i) => (
             <div key={step} ref={(el) => { leaves.current[i + 1] = el; }} className={leaf}>
@@ -95,7 +95,7 @@ export function Diary() {
                   </p>
                 </div>
               </div>
-              <div className={`${face} [transform:rotateY(180deg)]`} />
+              <div className={`${face} [border-radius:32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
             </div>
           ))}
         </div>

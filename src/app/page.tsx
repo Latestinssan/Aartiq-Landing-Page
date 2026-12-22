@@ -1204,61 +1204,10 @@ export default function Home() {
               <br />The project evolved.
               <br /><span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">The question remained.</span>
             </motion.p>
-
-            <motion.blockquote
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mx-auto mt-16 max-w-3xl rounded-[40px] border border-white/5 bg-gradient-to-br from-[#0a0c14]/60 to-transparent p-12 text-2xl font-bold leading-relaxed text-white sm:text-3xl"
-            >
-              “What happened to my private diary should never happen to a computer system.”
-            </motion.blockquote>
-
-            <motion.blockquote
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mx-auto mt-10 max-w-3xl text-2xl font-bold leading-relaxed text-white/80 sm:text-3xl"
-            >
-              “One unasked question taught me that the questions we don't ask matter most.”
-            </motion.blockquote>
           </div>
         </section>
 
-        <Boundary />
-
-{/* PROJECT STATUS — reframed, product-oriented */}
-        <section id="status" className="py-24 sm:py-40 scroll-mt-24">
-          <div className="overflow-hidden rounded-[60px] border border-amber-500/20 bg-gradient-to-br from-[#0a0c14] to-[#04060b] p-12 lg:p-24">
-            <div className="mb-10 inline-flex items-center gap-3 rounded-full border border-amber-500/30 bg-amber-500/10 px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.3em] text-amber-400">
-              <AlertTriangle size={14} /> 🚧 Project Status
-            </div>
-            <h2 className="mb-10 max-w-4xl text-4xl font-black uppercase tracking-tighter sm:text-6xl leading-[0.95]">
-              Development is <span className="text-amber-400">AI-assisted.</span>
-            </h2>
-
-            <div className="max-w-3xl space-y-6 text-lg font-medium leading-relaxed text-white/40">
-              <p>
-                Development is AI-assisted — <span className="text-white/70">led by AI, not by a single human developer</span>. AI agents do the planning, writing, testing, and maintenance; the founder sets the direction and reviews consequential changes. There is no paid team behind the product.
-              </p>
-              <p>
-                Current state: release <span className="text-white/70">{projectVersion.tag}</span> — local listener auth, Master PIN approvals, shell commands that always ask, and AppContainer + Job Object sandboxing on Windows. The suite runs automatically on every pull request — the latest green run is linked from the test suite page — with all five jobs passing.
-              </p>
-              <p className="text-white/70">
-                AI assistance does not replace human responsibility. The philosophy of the product and the governance of the project are the same: AI can assist — and here it leads — but consequential authority stays with a human.
-              </p>
-            </div>
-
-            <div className="mt-16 rounded-[40px] border border-amber-500/20 bg-amber-500/[0.04] p-10 lg:p-14 text-center">
-              <p className="text-2xl font-black uppercase tracking-tighter text-white sm:text-3xl">
-                Aartiq isn't abandoned. It's <span className="text-amber-400">in active development</span> — AI-led, with review.
-              </p>
-              <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-white/40">
-                Development is driven by AI, but the human stays in the loop for security, permissions, and user data — capabilities ship only with review.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Diary />
 
         <Boundary />
 
@@ -1498,7 +1447,6 @@ export default function Home() {
 
         {/* FOOTER */}
         <footer className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-10 bg-black px-6 py-12 text-xs text-white/40 sm:px-12">
-          <Diary />
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex items-center gap-3">
               <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />
