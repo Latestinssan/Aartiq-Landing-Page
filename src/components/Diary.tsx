@@ -75,9 +75,6 @@ export function Diary() {
   return (
     <div ref={track} style={{ height: `${TOTAL * 60 + 100}vh` }}>
       <div className="sticky top-0 grid h-svh place-items-center overflow-hidden [perspective:1700px] [--w:min(42vw,370px,60svh)]">
-        {/* edge fades: blend the diary into the sections above and below without dimming the book */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-[#03040b] via-[#03040b]/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#03040b] via-[#03040b]/60 to-transparent" />
         <div ref={book} aria-hidden className="relative h-[calc(var(--w)*0.92)] w-[calc(var(--w)*2)] [transform-style:preserve-3d]">
           <div ref={(el) => { leaves.current[0] = el; }} className={leaf}>
             <div className={`${face} grid place-content-center text-center text-[length:calc(var(--w)*0.17)] leading-none text-white`} style={hand}>
