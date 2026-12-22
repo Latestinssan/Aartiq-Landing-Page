@@ -8,6 +8,42 @@
   --accent-secondary: #b7ade6;
 }
 
+.hero-color-field {
+  mask-image: linear-gradient(to bottom, black 48%, rgba(0, 0, 0, .9) 62%, rgba(0, 0, 0, .55) 76%, rgba(0, 0, 0, .18) 90%, transparent 100%);
+}
+
+.closing-stage {
+  min-height: clamp(560px, 86svh, 980px);
+}
+
+/* Fade in from black above, keeping the color visible at the footer edge. */
+.closing-color-field {
+  background: radial-gradient(ellipse at 65% 45%, #b7ade6, #6a66f4 48%, #0f2486 85%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .12) 12%, rgba(0, 0, 0, .48) 28%, black 48%);
+}
+.closing-depth {
+  background:
+    radial-gradient(ellipse at 4% 100%, rgba(12, 38, 155, .65), transparent 42%),
+    radial-gradient(ellipse at 100% 78%, rgba(68, 40, 159, .38), transparent 48%),
+    radial-gradient(ellipse at 48% 78%, rgba(226, 229, 255, .16), transparent 40%);
+}
+
+.landing-footer {
+  background: #000;
+}
+
+.night-gap {
+  pointer-events: none;
+}
+.night-gap-hero {
+  height: clamp(220px, 55vh, 620px);
+  background: linear-gradient(to bottom, transparent, #000 34%, #000 64%, transparent);
+}
+.night-gap-closing {
+  height: clamp(280px, 70vh, 760px);
+  background: linear-gradient(to bottom, transparent, #000 45%, #000);
+}
+
 html, body {
   max-width: 100%;
   background: var(--body-bg);

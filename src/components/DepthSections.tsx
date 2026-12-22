@@ -174,28 +174,20 @@ export function FeatureTiles({ items }: { items: Feature[] }) {
 
 /* ---------- Closing CTA ---------- */
 export function ClosingCta() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
-
   return (
-    <section ref={ref} className="relative left-1/2 mt-24 w-screen bg-black -translate-x-1/2" style={{ perspective: 1400 }}>
-      <motion.div
-        style={{ rotateX, transformOrigin: "50% 100%" }}
-        className="relative overflow-hidden px-6 py-40 text-center sm:py-56"
-      >
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)]">
-          <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} />
+    <section className="relative left-1/2 w-screen -translate-x-1/2 bg-black">
+      <div className="closing-stage relative isolate flex items-center justify-center overflow-hidden px-6 py-24 text-center">
+        <div className="closing-color-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+          <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} interactive={false} />
         </div>
-        {/* darkness only at the seams, so the gradient stays bright in the middle */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#03040b] via-[#03040b]/60 to-transparent" />
+        <div aria-hidden="true" className="closing-depth pointer-events-none absolute inset-0 -z-10" />
         <div className="relative z-10">
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Start browsing with Aartiq" shineLast />
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Open source. Local-first. It asks before it acts.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition hover:bg-sky-300">
+            <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b7ade6] via-[#6a66f4] to-[#5f7ae8] px-8 py-4 text-sm font-semibold text-[#0b1030] shadow-[0_18px_50px_-18px_rgba(106,102,244,0.9)] transition hover:brightness-110">
               Download <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/docs" className="rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">
@@ -203,7 +195,7 @@ export function ClosingCta() {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

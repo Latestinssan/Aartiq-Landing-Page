@@ -176,9 +176,8 @@ export function ScrollScene() {
           my.set((e.clientY - r.top) / r.height - 0.5);
         }}
       >
-        {/* bright periwinkle cover; the rest of the page keeps the aurora gradients.
-            The mask fades the cover into the dark main gradient at the bottom. */}
-        <div className="absolute inset-0 z-0 [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]">
+        {/* Blend the cover into the page's aurora at the end of the scene. */}
+        <div className="hero-color-field absolute inset-0 z-0">
           <GradientBackground theme="periwinkle" speed={0.9} grain={0.03} />
         </div>
         <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_16%,rgba(3,4,11,0.42),transparent_62%)]" />
@@ -239,7 +238,6 @@ export function ScrollScene() {
             Scroll
           </motion.div>
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-64 bg-gradient-to-t from-[#03040b] via-[#03040b]/70 to-transparent" />
       </div>
     </div>
   );
