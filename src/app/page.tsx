@@ -305,7 +305,8 @@ const AuthModal = ({ onClose, user }: { onClose: () => void, user: any }) => {
 
 import { Navbar } from "@/components/Navbar";
 import { ScrollScene } from "@/components/ScrollScene";
-import { TechMarquee, LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
+import { LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
+import { Diary } from "@/components/Diary";
 import { ScrollProgress, SiteFx } from "@/components/AnimatedText";
 
 const faqs = [
@@ -855,7 +856,6 @@ export default function Home() {
 
         {/* 1. HERO */}
         <section className="pb-10">
-          <TechMarquee />
           <div className="mx-auto mt-6 grid w-full max-w-4xl grid-cols-2 gap-5 sm:grid-cols-4">
             {metrics.map((m: any, i: number) => (
               <motion.div
@@ -1497,7 +1497,8 @@ export default function Home() {
         <ClosingCta />
 
         {/* FOOTER */}
-        <footer className="relative left-1/2 mt-24 flex w-screen -translate-x-1/2 flex-col gap-10 border-t border-white/5 px-6 py-12 text-xs text-white/40 sm:px-12">
+        <footer className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-10 bg-black px-6 py-12 text-xs text-white/40 sm:px-12">
+          <Diary />
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex items-center gap-3">
               <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />

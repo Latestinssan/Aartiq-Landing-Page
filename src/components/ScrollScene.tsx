@@ -16,6 +16,7 @@ import {
 import { ArrowRight, Cpu, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
 import { Typewriter, WordReveal } from "./AnimatedText";
 import { GradientBackground } from "./GradientBackground";
+import { TechMarquee } from "./DepthSections";
 
 const HEADLINE = ["For", "Questions", "That", "Matter."];
 
@@ -182,7 +183,7 @@ export function ScrollScene() {
         <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_16%,rgba(3,4,11,0.42),transparent_62%)]" />
 
         {/* headline block */}
-        <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[11vh] text-center">
+        <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[10vh] text-center">
           <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 14 }} className="float-y mb-6 flex h-24 w-24 items-center justify-center">
             <Image src="/logo-transparent.png" alt="Aartiq" width={40} height={40} className="h-20 w-20 object-contain drop-shadow-[0_14px_34px_rgba(56,189,248,0.45)]" priority />
           </motion.div>
@@ -217,6 +218,9 @@ export function ScrollScene() {
               <Cpu size={15} /> MCP Setup
             </Link>
           </motion.div>
+          <div className="w-full [&>div]:py-5">
+            <TechMarquee />
+          </div>
         </motion.div>
 
         {/* 3D stage */}

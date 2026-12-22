@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Caveat } from "next/font/google";
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-hand" });
 import "./globals.css";
 import { APP_INFO } from "@/lib/version";
 import { getVersionFromPackage } from "@/lib/version-server";
@@ -264,7 +265,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${outfit.variable} font-outfit antialiased bg-[#03040b] text-white`}>
+      <body className={`${outfit.variable} ${caveat.variable} font-outfit antialiased bg-[#03040b] text-white`}>
         {children}
       </body>
     </html>

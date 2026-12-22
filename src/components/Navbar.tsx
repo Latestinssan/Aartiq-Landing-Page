@@ -12,7 +12,7 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,12 +26,12 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
   ];
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-[70] px-4 pt-3 sm:px-6">
+    <nav className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-300 ${scrolled ? "bg-black" : "px-4 pt-3 sm:px-6"}`}>
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-2xl border px-5 py-3 transition-all duration-300 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 transition-all duration-300 ${
           scrolled
-            ? "border-white/10 bg-[#080b11]/70 shadow-[0_18px_50px_-18px_rgba(0,229,255,0.28)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-transparent"
+            ? ""
+            : "rounded-2xl bg-transparent"
         }`}
       >
         <Link href="/" className="group flex items-center gap-3 cursor-pointer">

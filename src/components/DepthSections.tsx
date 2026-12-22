@@ -179,7 +179,7 @@ export function ClosingCta() {
   const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
 
   return (
-    <section ref={ref} className="relative left-1/2 mt-24 w-screen -translate-x-1/2" style={{ perspective: 1400 }}>
+    <section ref={ref} className="relative left-1/2 mt-24 w-screen bg-black -translate-x-1/2" style={{ perspective: 1400 }}>
       <motion.div
         style={{ rotateX, transformOrigin: "50% 100%" }}
         className="relative overflow-hidden border-y border-white/10 px-6 py-40 text-center sm:py-56"
