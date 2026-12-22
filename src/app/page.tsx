@@ -1107,7 +1107,7 @@ export default function Home() {
         <Boundary />
 
         {/* 6. OPEN SOURCE — small project, fully inspectable */}
-        <section id="opensource" className="py-24 sm:py-40 scroll-mt-24">
+        <section id="opensource" className="hidden py-24 sm:py-40 scroll-mt-24 md:block">
           <div className="rounded-[60px] border border-white/5 bg-gradient-to-br from-[#0a0c14]/60 to-transparent p-12 lg:p-24 overflow-hidden relative">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/[0.03] blur-[120px] rounded-full sm:block hidden" />
             <div className="grid gap-16 lg:grid-cols-2 items-center">
@@ -1234,7 +1234,7 @@ export default function Home() {
         <FaqSection />
 
         {/* DOCS */}
-        <section id="docs" className="py-24 sm:py-40 scroll-mt-24">
+        <section id="docs" className="hidden py-24 sm:py-40 scroll-mt-24 md:block">
            <div className="overflow-hidden rounded-[60px] border border-white/5 bg-gradient-to-br from-[#0a0c14] to-[#04060b] shadow-[0_50px_100px_rgba(0,0,0,0.6)]">
               <div className="grid lg:grid-cols-[1.2fr_2fr]">
                  <div className="border-b border-white/5 p-16 lg:border-b-0 lg:border-r">
@@ -1291,7 +1291,7 @@ export default function Home() {
         </section>
 
         {/* DOWNLOADS */}
-        <section id="downloads" className="py-24 sm:py-40 scroll-mt-24">
+        <section id="downloads" className="hidden py-24 sm:py-40 scroll-mt-24 md:block">
           <div className="mb-16 flex flex-col items-center justify-between gap-10 md:flex-row">
             <div>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/5 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-sky-400">

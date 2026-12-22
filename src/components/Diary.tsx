@@ -28,6 +28,9 @@ export function Diary() {
 
   useEffect(() => {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones skip the per-character typing: it is thousands of style writes per
+    // frame and the text is unreadable at that size anyway.
+    const small = matchMedia("(max-width: 639px)").matches;
     let now = 0;
     let raf = 0;
 
@@ -53,9 +56,11 @@ export function Diary() {
         el.dataset.active = String(closing === 0 && open > 0.9 && Math.round(current) === i);
         const text = el.querySelector<HTMLElement>("[data-text]")!;
         text.style.opacity = String(clamp(1 - d * 1.5) * (1 - closing));
-        const chars = text.querySelectorAll<HTMLElement>("i");
-        const shown = Math.round(clamp((now - 1 - i * 1.6) / 0.7) * chars.length);
-        chars.forEach((c, j) => (c.style.opacity = j < shown ? "1" : "0"));
+        if (!small) {
+          const chars = text.querySelectorAll<HTMLElement>("i");
+          const shown = Math.round(clamp((now - 1 - i * 1.6) / 0.7) * chars.length);
+          chars.forEach((c, j) => (c.style.opacity = j < shown ? "1" : "0"));
+        }
       });
       raf = requestAnimationFrame(frame);
     };
@@ -74,7 +79,7 @@ export function Diary() {
 
   return (
     <div ref={track} style={{ height: `${TOTAL * 60 + 100}vh` }}>
-      <div className="sticky top-0 grid h-svh place-items-center overflow-hidden [perspective:1700px] [--w:min(42vw,370px,60svh)]">
+      <div className="sticky top-0 grid h-svh place-items-center overflow-hidden [perspective:1200px] [--w:min(43vw,320px,46svh)] sm:[perspective:1700px] sm:[--w:min(42vw,370px,60svh)]">
         <div ref={book} aria-hidden className="relative h-[calc(var(--w)*0.92)] w-[calc(var(--w)*2)] [transform-style:preserve-3d]">
           <div ref={(el) => { leaves.current[0] = el; }} className={leaf}>
             <div className={`${face} rounded-[8px_32px_32px_8px] grid place-content-center text-center text-[length:calc(var(--w)*0.17)] leading-none text-white`} style={hand}>

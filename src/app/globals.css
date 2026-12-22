@@ -181,6 +181,10 @@ html {
   will-change: auto;
 }
 
+@media (max-width: 639px) {
+  [data-text] i { opacity: 1 !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob, .marquee, .shine-text, .float-y { animation: none; }
   .fx-reveal { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }

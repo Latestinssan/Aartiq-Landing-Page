@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -46,8 +46,8 @@ const LOOP = [
   ["Result", "Reports what changed, so nothing is a surprise."],
 ] as const;
 
-function Layer({ i, spread, active }: { i: number; spread: MotionValue<number>; active: number }) {
-  const z = useTransform(spread, [0, 1], [0, i * 64]);
+function Layer({ i, spread, active, step }: { i: number; spread: MotionValue<number>; active: number; step: number }) {
+  const z = useTransform(spread, [0, 1], [0, i * step]);
   const on = i === active;
   return (
     <motion.div
@@ -69,26 +69,35 @@ export function LoopStack() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.4 });
   const [active, setActive] = useState(reduce ? 3 : 0);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setCompact(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useMotionValueEvent(p, "change", (v) => setActive(Math.min(5, Math.max(0, Math.floor(((v - 0.25) / 0.7) * 6)))));
 
   const spread = useTransform(p, [0, 0.3], [reduce ? 1 : 0, 1]);
   const rotateZ = useTransform(p, [0, 0.3], [reduce ? -18 : 0, -18]);
-  const rotateX = useTransform(p, [0, 0.3, 1], [reduce ? 62 : 78, 62, 48]);
+  const rotateX = useTransform(p, [0, 0.3, 1], [reduce ? 62 : compact ? 66 : 78, 62, 48]);
   const stackScale = useTransform(p, [0, 0.3, 1], [0.92, 1, 1.06]);
 
   return (
-    <div ref={ref} id="loop" className={`scroll-mt-24 ${reduce ? "py-24" : "h-[330vh]"}`}>
-      <div className={`${reduce ? "" : "sticky top-0 h-screen"} mx-auto grid max-w-6xl items-center gap-10 px-2 lg:grid-cols-2`}>
-        <div className="pt-24 lg:pt-0">
+    <div ref={ref} id="loop" className={`scroll-mt-24 ${reduce ? "py-24" : "h-[260vh] lg:h-[330vh]"}`}>
+      <div className={`${reduce ? "" : "sticky top-0 h-svh"} mx-auto grid max-w-6xl items-center gap-4 px-4 lg:gap-10 lg:px-2 lg:grid-cols-2`}>
+        <div className="pt-16 lg:pt-0">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/5 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-purple-300">
             <Bot size={14} /> The Aartiq Loop
           </div>
-          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Six steps." />{" "}
             <WordReveal text="One permission gate." className="text-cyan-300" delay={0.3} />
           </h2>
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-5 space-y-2 lg:mt-8 lg:space-y-3">
             {LOOP.map(([t, d], i) => (
               <li key={t} className={`flex gap-4 transition-all duration-500 ${i === active ? "translate-x-2 opacity-100" : "opacity-30"}`}>
                 <span className="font-mono text-sm text-cyan-300">0{i + 1}</span>
@@ -101,13 +110,13 @@ export function LoopStack() {
           </ul>
         </div>
 
-        <div className="relative flex h-[46vh] items-center justify-center lg:h-[70vh]" style={{ perspective: 1400 }}>
+        <div className="relative flex h-[32vh] items-center justify-center [perspective:1000px] sm:h-[40vh] lg:h-[70vh] lg:[perspective:1400px]">
           <motion.div
             style={{ rotateX, rotateZ, scale: stackScale, transformStyle: "preserve-3d" }}
-            className="relative h-[220px] w-[min(78vw,440px)] sm:h-[280px]"
+            className="relative h-[190px] w-[min(72vw,380px)] sm:h-[230px] lg:h-[280px] lg:w-[min(78vw,440px)]"
           >
             {LOOP.map((_, i) => (
-              <Layer key={i} i={i} spread={spread} active={active} />
+              <Layer key={i} i={i} spread={spread} active={active} step={compact ? 34 : 64} />
             ))}
           </motion.div>
         </div>
@@ -178,7 +187,7 @@ export function ClosingCta() {
     <section className="relative left-1/2 w-screen -translate-x-1/2 bg-black">
       <div className="closing-stage relative isolate flex items-center justify-center overflow-hidden px-6 py-24 text-center">
         <div className="closing-color-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} interactive={false} />
+          <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} interactive />
         </div>
         <div aria-hidden="true" className="closing-depth pointer-events-none absolute inset-0 -z-10" />
         <div className="relative z-10">
