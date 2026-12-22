@@ -46,7 +46,7 @@ export function WordReveal({
             key={`${word}-${i}`}
             className={`inline-block will-change-transform ${
               shine
-                ? "shine-text bg-[linear-gradient(90deg,#38bdf8,#818cf8,#c084fc,#38bdf8)] bg-clip-text text-transparent"
+                ? "shine-text bg-[linear-gradient(90deg,#b7ade6,#6a66f4,#5f7ae8,#b7ade6)] bg-clip-text text-transparent"
                 : ""
             } ${wordClassName}`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.55em", filter: "blur(16px)" }}
@@ -134,7 +134,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[100] h-[3px] origin-left bg-gradient-to-r from-sky-400 via-violet-500 to-pink-500 shadow-[0_0_14px_rgba(56,189,248,0.7)]"
+      className="fixed inset-x-0 top-0 z-[100] h-[3px] origin-left bg-gradient-to-r from-[#b7ade6] via-[#6a66f4] to-[#5f7ae8] shadow-[0_0_14px_rgba(106,102,244,0.7)]"
     />
   );
 }

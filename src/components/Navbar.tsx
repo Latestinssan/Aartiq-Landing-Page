@@ -84,7 +84,7 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
           </a>
           <Link
             href="/docs"
-            className="hidden rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-[10px] font-black uppercase tracking-[0.25em] text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:from-cyan-300 hover:to-blue-400 sm:block"
+            className="hidden rounded-xl bg-gradient-to-r from-[#aab4f7] to-[#5f7ae8] px-5 py-2.5 text-[10px] font-black uppercase tracking-[0.25em] text-slate-950 shadow-lg shadow-[#5f7ae8]/25 transition hover:from-[#c3caf9] hover:to-[#6a66f4] sm:block"
           >
             Docs
           </Link>

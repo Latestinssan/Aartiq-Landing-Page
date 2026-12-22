@@ -307,6 +307,7 @@ import { Navbar } from "@/components/Navbar";
 import { ScrollScene } from "@/components/ScrollScene";
 import { TechMarquee, LoopStack, FeatureTiles, ClosingCta } from "@/components/DepthSections";
 import { ScrollProgress, SiteFx } from "@/components/AnimatedText";
+import { GradientBackground } from "@/components/GradientBackground";
 
 const faqs = [
   {
@@ -831,14 +832,14 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#03040b] font-outfit text-white selection:bg-sky-500/30">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <span className="aurora-blob a" />
-        <span className="aurora-blob b" />
-        <span className="aurora-blob c" />
-        <span className="aurora-blob d" />
-        <div className="absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
+        {/* periwinkle painterly gradient shared by the hero, sections and footer */}
+        <GradientBackground theme="periwinkle" speed={0.9} grain={0.04} />
+        {/* readability scrim so white text keeps its contrast */}
+        <div className="absolute inset-0 bg-[#03040b]/60" />
+        <div className="absolute inset-0 opacity-[0.04] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
              style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,#03040b_100%)] opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_35%,#03040b_100%)] opacity-80" />
       </div>
 
       <Navbar onOpenAuth={() => setShowAuth(true)} user={user} />
