@@ -724,6 +724,56 @@ const PLATFORMS: PlatformMeta[] = [
   },
 ];
 
+function PlatformIcon({ id, className = "h-9 w-9" }: { id: PlatformId; className?: string }) {
+  switch (id) {
+    case "windows":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden>
+          <path fill="#f25022" d="M2 2h9v9H2z" />
+          <path fill="#7fba00" d="M13 2h9v9h-9z" />
+          <path fill="#00a4ef" d="M2 13h9v9H2z" />
+          <path fill="#ffb900" d="M13 13h9v9h-9z" />
+        </svg>
+      );
+    case "android":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden>
+          <path fill="#3DDC84" d="M7 10h10v6.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 16.5V10Z" />
+          <path fill="#3DDC84" d="M7.2 9.2a4.8 4.8 0 0 1 9.6 0H7.2Z" />
+          <circle cx="9.6" cy="7.2" r=".55" fill="#0b0b0b" />
+          <circle cx="14.4" cy="7.2" r=".55" fill="#0b0b0b" />
+          <path stroke="#3DDC84" strokeWidth="1" strokeLinecap="round" d="m8.4 5.2-1-1.7M15.6 5.2l1-1.7" />
+          <rect x="3.6" y="10.5" width="1.8" height="4.4" rx=".9" fill="#3DDC84" />
+          <rect x="18.6" y="10.5" width="1.8" height="4.4" rx=".9" fill="#3DDC84" />
+          <rect x="9" y="19" width="1.8" height="3" rx=".9" fill="#3DDC84" />
+          <rect x="13.2" y="19" width="1.8" height="3" rx=".9" fill="#3DDC84" />
+        </svg>
+      );
+    case "linux":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden>
+          <ellipse cx="12" cy="14.5" rx="6.2" ry="7" fill="#0b0b0b" />
+          <ellipse cx="12" cy="16" rx="4.4" ry="4.8" fill="#f8fafc" />
+          <circle cx="12" cy="7" r="4.2" fill="#0b0b0b" />
+          <circle cx="10.5" cy="6.4" r=".8" fill="#f8fafc" />
+          <circle cx="13.5" cy="6.4" r=".8" fill="#f8fafc" />
+          <path d="M10.6 8.2h2.8L12 10.4Z" fill="#f59e0b" />
+          <ellipse cx="8.2" cy="21" rx="2.2" ry="1" fill="#f59e0b" />
+          <ellipse cx="15.8" cy="21" rx="2.2" ry="1" fill="#f59e0b" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden>
+          <path
+            fill="#f8fafc"
+            d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"
+          />
+        </svg>
+      );
+  }
+}
+
 function StoreBadge({ href, small, strong, icon }: { href: string; small: string; strong: string; icon: ReactNode }) {
   const className =
     "inline-flex h-14 min-w-[164px] items-center gap-2.5 rounded-[10px] border border-slate-600 bg-[#101722] px-3.5 text-white transition-all hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-[0_14px_34px_-14px_rgba(0,229,255,0.5)]";
@@ -781,12 +831,14 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#03040b] font-outfit text-white selection:bg-sky-500/30">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[10%] left-1/2 aspect-square w-[120vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.15)_0%,transparent_70%)] blur-[100px]" />
-        <div className="absolute top-[20%] -left-[10%] aspect-square w-[50vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.1)_0%,transparent_60%)] blur-[80px]" />
-        <div className="absolute bottom-[10%] -right-[10%] aspect-square w-[60vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(244,114,182,0.1)_0%,transparent_60%)] blur-[120px]" />
+        <span className="aurora-blob a" />
+        <span className="aurora-blob b" />
+        <span className="aurora-blob c" />
+        <span className="aurora-blob d" />
         <div className="absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
              style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,#03040b_100%)] opacity-60" />
       </div>
 
       <Navbar onOpenAuth={() => setShowAuth(true)} user={user} />
@@ -1303,7 +1355,6 @@ export default function Home() {
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
             {PLATFORMS.map((pf, i) => {
-              const Icon = pf.icon;
               const links = downloadLinks.filter((l) => l.platform === pf.id);
               const buildLabel = latestRelease?.tag_name || (version ? `v${version}` : "");
               return (
@@ -1320,8 +1371,8 @@ export default function Home() {
                       <span className={`rounded-full border px-3 py-1 text-[10px] font-bold ${pf.pillClass}`}>{pf.pill}</span>
                       <span className="truncate font-mono text-[10px] text-white/35">{buildLabel}</span>
                     </div>
-                    <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${pf.iconClass}`}>
-                      <Icon size={24} />
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center">
+                      <PlatformIcon id={pf.id} />
                     </div>
                     <h3 className="mb-2 text-2xl font-black tracking-tight text-white">{pf.name}</h3>
                     <p className="mb-6 text-sm leading-relaxed text-white/45">{pf.desc}</p>
@@ -1445,7 +1496,7 @@ export default function Home() {
         <ClosingCta />
 
         {/* FOOTER */}
-        <footer className="mt-24 flex flex-col gap-10 border-t border-white/5 py-12 text-xs text-white/40">
+        <footer className="relative left-1/2 mt-24 flex w-screen -translate-x-1/2 flex-col gap-10 border-t border-white/5 px-6 py-12 text-xs text-white/40 sm:px-12">
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex items-center gap-3">
               <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />

@@ -179,8 +179,8 @@ export function ScrollScene() {
 
         {/* headline block */}
         <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[11vh] text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 14 }} className="float-y mb-6 flex h-16 w-16 items-center justify-center">
-            <Image src="/logo-transparent.png" alt="Aartiq" width={40} height={40} className="h-12 w-12 object-contain drop-shadow-[0_14px_34px_rgba(56,189,248,0.45)]" priority />
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 14 }} className="float-y mb-6 flex h-24 w-24 items-center justify-center">
+            <Image src="/logo-transparent.png" alt="Aartiq" width={40} height={40} className="h-20 w-20 object-contain drop-shadow-[0_14px_34px_rgba(56,189,248,0.45)]" priority />
           </motion.div>
 
           <h1 className="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1.02] tracking-tight text-white">

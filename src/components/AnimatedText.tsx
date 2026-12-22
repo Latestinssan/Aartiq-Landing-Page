@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const EASE = [0.22, 0.8, 0.25, 1] as const;
 
 type WordRevealProps = {
   text: string;
@@ -25,16 +25,20 @@ export function WordReveal({
   className = "",
   wordClassName = "",
   delay = 0.15,
-  stagger = 0.09,
+  stagger = 0.085,
   once = true,
   shineLast = false,
-  amount = 0.35,
+  amount = 0.3,
 }: WordRevealProps) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  // One observer for the whole line: once it enters, every word animates in
+  // order (left to right), exactly like the Aavija `[data-fxw]` reveal.
+  const inView = useInView(ref, { once, amount });
   const words = text.split(/\s+/).filter(Boolean);
 
   return (
-    <span className={className}>
+    <span ref={ref} data-word-reveal className={className}>
       {words.map((word, i) => {
         const shine = shineLast && i === words.length - 1;
         return (
@@ -45,16 +49,14 @@ export function WordReveal({
                 ? "shine-text bg-[linear-gradient(90deg,#38bdf8,#818cf8,#c084fc,#38bdf8)] bg-clip-text text-transparent"
                 : ""
             } ${wordClassName}`}
-            style={{ transformPerspective: 700 }}
-            initial={
-              reduce
-                ? { opacity: 0 }
-                : { opacity: 0, y: "0.55em", rotateX: -55, filter: "blur(14px)" }
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.55em", filter: "blur(16px)" }}
+            animate={
+              inView
+                ? reduce
+                  ? { opacity: 1 }
+                  : { opacity: 1, y: 0, filter: "blur(0px)" }
+                : undefined
             }
-            whileInView={
-              reduce ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }
-            }
-            viewport={{ once, amount }}
             transition={{ delay: delay + i * stagger, duration: 0.9, ease: EASE }}
           >
             {word}
@@ -174,6 +176,7 @@ export function SiteFx() {
 
     els.forEach((el, i) => {
       if (el.classList.contains("fx-reveal")) return;
+      if (el.querySelector("[data-word-reveal]")) return;
       const rect = el.getBoundingClientRect();
       // Only arm elements that start below the fold, so nothing flashes on load.
       if (rect.top <= window.innerHeight * 0.85) return;
