@@ -188,6 +188,8 @@ export function ClosingCta() {
           <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} />
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,4,11,0.32),transparent_65%)]" />
+        {/* darken the top and bottom edges so the periwinkle blends into the sections above and the black footer */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,4,11,0.72)_0%,rgba(3,4,11,0.18)_32%,rgba(3,4,11,0.28)_68%,#03040b_100%)]" />
         <div className="relative z-10">
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Start browsing with Aartiq" shineLast />
