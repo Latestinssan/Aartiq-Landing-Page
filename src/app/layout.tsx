@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Caveat } from "next/font/google";
+import { Outfit, Caveat, Space_Grotesk } from "next/font/google";
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-hand" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-brand" });
 import "./globals.css";
 import { APP_INFO } from "@/lib/version";
 import { getVersionFromPackage } from "@/lib/version-server";
@@ -265,7 +266,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${outfit.variable} ${caveat.variable} font-outfit antialiased bg-[#03040b] text-white`}>
+      <body className={`${outfit.variable} ${caveat.variable} ${spaceGrotesk.variable} font-outfit antialiased bg-[#03040b] text-white`}>
         {children}
       </body>
     </html>

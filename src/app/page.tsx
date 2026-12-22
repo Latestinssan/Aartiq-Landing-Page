@@ -1453,7 +1453,7 @@ export default function Home() {
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex items-center gap-3">
               <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />
-              <span className="text-sm font-bold text-white/70">Aartiq™</span>
+              <span className="text-sm font-bold text-white/70 [font-family:var(--font-brand)]">Aartiq™</span>
               <span className="hidden text-white/30 sm:inline">• Built by Latestinssan</span>
             </div>
 
