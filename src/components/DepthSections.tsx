@@ -14,6 +14,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Bot } from "lucide-react";
 import { WordReveal } from "./AnimatedText";
+import { GradientBackground } from "./GradientBackground";
 
 /* ---------- Built-with marquee ---------- */
 const STACK = ["Electron", "Next.js", "TypeScript", "Ollama", "Flutter", "Firebase", "Tesseract OCR"];
@@ -181,13 +182,12 @@ export function ClosingCta() {
     <section ref={ref} className="relative left-1/2 mt-24 w-screen -translate-x-1/2" style={{ perspective: 1400 }}>
       <motion.div
         style={{ rotateX, transformOrigin: "50% 100%" }}
-        className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#05060d_0%,#03040b_100%)] px-6 py-40 text-center sm:py-56"
+        className="relative overflow-hidden border-y border-white/10 px-6 py-40 text-center sm:py-56"
       >
-        <div className="pointer-events-none absolute inset-0">
-          <span className="aurora-blob a" />
-          <span className="aurora-blob b" />
-          <span className="aurora-blob c" />
+        <div className="absolute inset-0">
+          <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} />
         </div>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,4,11,0.32),transparent_65%)]" />
         <div className="relative z-10">
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Start browsing with Aartiq" shineLast />

@@ -15,6 +15,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Cpu, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
 import { Typewriter, WordReveal } from "./AnimatedText";
+import { GradientBackground } from "./GradientBackground";
 
 const HEADLINE = ["For", "Questions", "That", "Matter."];
 
@@ -174,8 +175,11 @@ export function ScrollScene() {
           my.set((e.clientY - r.top) / r.height - 0.5);
         }}
       >
-        {/* The page's fixed gradient layer shows through here, so the hero and
-            the sections below share one continuous background. */}
+        {/* bright periwinkle cover; the rest of the page keeps the aurora gradients */}
+        <div className="absolute inset-0 z-0">
+          <GradientBackground theme="periwinkle" speed={0.9} grain={0.03} />
+        </div>
+        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_16%,rgba(3,4,11,0.42),transparent_62%)]" />
 
         {/* headline block */}
         <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[11vh] text-center">
