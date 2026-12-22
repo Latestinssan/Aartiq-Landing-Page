@@ -1446,7 +1446,7 @@ export default function Home() {
         <ClosingCta />
 
         {/* FOOTER */}
-        <footer className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-10 bg-black px-6 py-12 text-xs text-white/40 sm:px-12">
+        <footer className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-10 bg-[#03040b] px-6 py-12 text-xs text-white/40 sm:px-12">
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex items-center gap-3">
               <Image src="/logo-transparent.png" alt="Aartiq Logo" width={40} height={40} className="h-8 w-8 object-contain" />

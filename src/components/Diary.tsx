@@ -11,7 +11,8 @@ const PAGES = [
   ["Result", "Tell me what you changed. Privacy should hold no surprises."],
 ];
 const N = PAGES.length;
-const TOTAL = 1 + N * 1.6;
+const CLOSE = 1.4; // final scroll units used to close the book again
+const TOTAL = 1 + N * 1.6 + CLOSE;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => v * v * (3 - 2 * v);
 
@@ -35,20 +36,23 @@ export function Diary() {
       const goal = clamp(-t.getBoundingClientRect().top / (t.offsetHeight - innerHeight)) * TOTAL;
       now += (goal - now) * (calm ? 1 : 0.1);
       const open = ease(clamp(now));
-      book.current!.style.transform = `translateX(${(open - 1) * 25}%) rotateX(${40 - 22 * open}deg) rotateZ(${-10 + 6 * open}deg)`;
+      // once every page has turned, fold the book shut again
+      const closing = ease(clamp((now - (TOTAL - CLOSE)) / CLOSE));
+      const view = open * (1 - closing);
+      book.current!.style.transform = `translateX(${(view - 1) * 25}%) rotateX(${40 - 22 * view}deg) rotateZ(${-10 + 6 * view}deg)`;
       const [cover, ...pages] = leaves.current as HTMLDivElement[];
-      cover.style.transform = `translateZ(${14 * (1 - open) - N * 9 * open}px) translateY(${-12 * (1 - open)}px) rotateY(${-180 * open}deg)`;
+      cover.style.transform = `translateZ(${14 * (1 - view) - N * 9 * view}px) translateY(${-12 * (1 - view)}px) rotateY(${-180 * view}deg)`;
       const turns = pages.map((_, i) => (i < N - 1 ? ease(clamp((now - 2 - i * 1.6) / 0.6)) : 0));
       const current = turns.reduce((a, b) => a + b, 0);
 
       pages.forEach((el, i) => {
-        const turn = turns[i];
+        const turn = turns[i] * (1 - closing);
         const d = Math.max(0, i - current);
         const z = -d * 9 * (1 - turn) - (N - i) * 9 * turn + Math.sin(turn * Math.PI) * 90;
         el.style.transform = `translate3d(0, ${d * (11 - 4 * open) * (1 - turn)}px, ${z}px) rotateY(${-180 * turn}deg)`;
-        el.dataset.active = String(open > 0.9 && Math.round(current) === i);
+        el.dataset.active = String(closing === 0 && open > 0.9 && Math.round(current) === i);
         const text = el.querySelector<HTMLElement>("[data-text]")!;
-        text.style.opacity = String(clamp(1 - d * 1.5));
+        text.style.opacity = String(clamp(1 - d * 1.5) * (1 - closing));
         const chars = text.querySelectorAll<HTMLElement>("i");
         const shown = Math.round(clamp((now - 1 - i * 1.6) / 0.7) * chars.length);
         chars.forEach((c, j) => (c.style.opacity = j < shown ? "1" : "0"));
@@ -71,6 +75,9 @@ export function Diary() {
   return (
     <div ref={track} style={{ height: `${TOTAL * 60 + 100}vh` }}>
       <div className="sticky top-0 grid h-svh place-items-center overflow-hidden [perspective:1700px] [--w:min(42vw,370px,60svh)]">
+        {/* edge fades: blend the diary into the sections above and below without dimming the book */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-[#03040b] via-[#03040b]/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#03040b] via-[#03040b]/60 to-transparent" />
         <div ref={book} aria-hidden className="relative h-[calc(var(--w)*0.92)] w-[calc(var(--w)*2)] [transform-style:preserve-3d]">
           <div ref={(el) => { leaves.current[0] = el; }} className={leaf}>
             <div className={`${face} grid place-content-center text-center text-[length:calc(var(--w)*0.17)] leading-none text-white`} style={hand}>

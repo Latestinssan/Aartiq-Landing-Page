@@ -241,7 +241,7 @@ export function ScrollScene() {
             Scroll
           </motion.div>
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#03040b] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-64 bg-gradient-to-t from-[#03040b] via-[#03040b]/70 to-transparent" />
       </div>
     </div>
   );
