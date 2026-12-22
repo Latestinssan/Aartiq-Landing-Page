@@ -13,7 +13,7 @@
 }
 
 .closing-stage {
-  min-height: clamp(560px, 86svh, 980px);
+  min-height: clamp(640px, 105svh, 1200px);
 }
 
 /* Fade in from black above, keeping the color visible at the footer edge. */

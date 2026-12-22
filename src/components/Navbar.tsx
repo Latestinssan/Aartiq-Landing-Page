@@ -9,13 +9,30 @@ import { Github } from "lucide-react";
 export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any }) => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    // Go transparent again once the footer is in view, like the hero.
+    const footer = document.querySelector("footer");
+    let io: IntersectionObserver | undefined;
+    if (footer) {
+      io = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting), {
+        threshold: 0.08,
+      });
+      io.observe(footer);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io?.disconnect();
+    };
   }, []);
+
+  const solid = scrolled && !atFooter;
 
   const navItems = [
     { label: "Home", href: "/" },
@@ -25,10 +42,10 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
   ];
 
   return (
-    <nav className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-300 ${scrolled ? "bg-black" : "px-4 pt-3 sm:px-6"}`}>
+    <nav className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-300 ${solid ? "bg-black" : "px-4 pt-3 sm:px-6"}`}>
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 transition-all duration-300 ${
-          scrolled
+          solid
             ? ""
             : "rounded-2xl bg-transparent"
         }`}
