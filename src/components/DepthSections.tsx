@@ -187,7 +187,7 @@ export function ClosingCta() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Open source. Local-first. It asks before it acts.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b7ade6] via-[#6a66f4] to-[#5f7ae8] px-8 py-4 text-sm font-semibold text-[#0b1030] shadow-[0_18px_50px_-18px_rgba(106,102,244,0.9)] transition hover:brightness-110">
+            <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black shadow-[0_18px_50px_-18px_rgba(255,255,255,0.45)] transition hover:bg-white/90">
               Download <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/docs" className="rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">

@@ -210,7 +210,7 @@ export function ScrollScene() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }} className="mt-7 flex items-center justify-center">
             <Link
               href="/downloads"
-              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b7ade6] via-[#6a66f4] to-[#5f7ae8] px-8 py-4 text-sm font-semibold text-[#0b1030] shadow-[0_18px_50px_-18px_rgba(106,102,244,0.9)] transition hover:brightness-110"
+              className="group flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black shadow-[0_18px_50px_-18px_rgba(255,255,255,0.45)] transition hover:bg-white/90"
             >
               Download <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
