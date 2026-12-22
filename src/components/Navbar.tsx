@@ -44,10 +44,13 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
 
         <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => {
+            const isDocs = item.label === "Docs";
             const active = !item.external && pathname === item.href;
-            const className = `relative text-sm font-semibold transition-colors after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gradient-to-r after:from-sky-400 after:to-violet-500 after:transition-transform hover:text-cyan-300 hover:after:scale-x-100 ${
-              active ? "text-cyan-300 after:scale-x-100" : "text-slate-300"
-            }`;
+            const className = `relative text-sm font-semibold transition-colors after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:transition-transform hover:after:scale-x-100 ${
+              isDocs
+                ? "text-cyan-300 after:bg-gradient-to-r after:from-sky-400 after:to-violet-500 hover:text-cyan-200"
+                : "text-white after:bg-white hover:text-white"
+            } ${active ? "after:scale-x-100" : ""}`;
             return item.external ? (
               <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
                 {item.label}
@@ -65,7 +68,7 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
             href={APP_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.25em] text-white/60 transition hover:border-cyan-400/40 hover:text-white"
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.25em] text-white transition hover:border-cyan-400/40 hover:text-white"
           >
             <Github size={15} />
             Star

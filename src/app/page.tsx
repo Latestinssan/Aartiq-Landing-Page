@@ -841,6 +841,7 @@ export default function Home() {
              style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,#03040b_100%)] opacity-60" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#03040b] to-transparent" />
       </div>
 
       <Navbar onOpenAuth={() => setShowAuth(true)} user={user} />

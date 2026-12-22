@@ -182,14 +182,14 @@ export function ClosingCta() {
     <section ref={ref} className="relative left-1/2 mt-24 w-screen bg-black -translate-x-1/2" style={{ perspective: 1400 }}>
       <motion.div
         style={{ rotateX, transformOrigin: "50% 100%" }}
-        className="relative overflow-hidden border-y border-white/10 px-6 py-40 text-center sm:py-56"
+        className="relative overflow-hidden px-6 py-40 text-center sm:py-56"
       >
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)]">
           <GradientBackground theme="periwinkle" speed={0.8} grain={0.03} />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,4,11,0.32),transparent_65%)]" />
-        {/* darken the top and bottom edges so the periwinkle blends into the sections above and the black footer */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,4,11,0.85)_0%,rgba(3,4,11,0.15)_38%,rgba(3,4,11,0.28)_68%,#03040b_100%)]" />
+        {/* darkness only at the seams, so the gradient stays bright in the middle */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#03040b] via-[#03040b]/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#03040b] via-[#03040b]/60 to-transparent" />
         <div className="relative z-10">
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Start browsing with Aartiq" shineLast />
