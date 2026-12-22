@@ -17,7 +17,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => v * v * (3 - 2 * v);
 
 const face =
-  "absolute inset-0 rounded-[8px_32px_32px_8px] border border-white/15 bg-white/[0.04] [backface-visibility:hidden] transition-[border-color,box-shadow,background-color] duration-300 group-data-[active=true]:border-[#7fd3ea] group-data-[active=true]:bg-[#3f78a4]/30 group-data-[active=true]:shadow-[0_0_45px_#6fbfe655]";
+  "absolute inset-0 border border-white/15 bg-white/[0.04] [backface-visibility:hidden] transition-[border-color,box-shadow,background-color] duration-300 group-data-[active=true]:border-[#7fd3ea] group-data-[active=true]:bg-[#3f78a4]/30 group-data-[active=true]:shadow-[0_0_45px_#6fbfe655]";
 const leaf = "group absolute left-1/2 top-0 h-full w-[var(--w)] origin-left [transform-style:preserve-3d]";
 const hand = { fontFamily: "var(--font-hand), 'Segoe Print', cursive" };
 
@@ -77,15 +77,15 @@ export function Diary() {
       <div className="sticky top-0 grid h-svh place-items-center overflow-hidden [perspective:1700px] [--w:min(42vw,370px,60svh)]">
         <div ref={book} aria-hidden className="relative h-[calc(var(--w)*0.92)] w-[calc(var(--w)*2)] [transform-style:preserve-3d]">
           <div ref={(el) => { leaves.current[0] = el; }} className={leaf}>
-            <div className={`${face} grid place-content-center text-center text-[length:calc(var(--w)*0.17)] leading-none text-white`} style={hand}>
+            <div className={`${face} rounded-[8px_32px_32px_8px] grid place-content-center text-center text-[length:calc(var(--w)*0.17)] leading-none text-white`} style={hand}>
               My diary
               <span className="mt-3 text-[0.42em] text-[#7fd3ea]">please ask first</span>
             </div>
-            <div className={`${face} [border-radius:32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
+            <div className={`${face} rounded-[32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
           </div>
           {PAGES.map(([step, line], i) => (
             <div key={step} ref={(el) => { leaves.current[i + 1] = el; }} className={leaf}>
-              <div className={face}>
+              <div className={`${face} rounded-[8px_32px_32px_8px]`}>
                 <div data-text className="grid h-full place-content-center px-[10%] pt-[8%] text-center text-[length:calc(var(--w)*0.1)] leading-tight text-white" style={hand}>
                   <span className="absolute left-[10%] top-[8%] font-mono text-[10px] uppercase tracking-[0.4em] text-white/60">0{i + 1} · {step}</span>
                   <p>
@@ -99,7 +99,7 @@ export function Diary() {
                   </p>
                 </div>
               </div>
-              <div className={`${face} [border-radius:32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
+              <div className={`${face} rounded-[32px_8px_8px_32px] [transform:rotateY(180deg)]`} />
             </div>
           ))}
         </div>
