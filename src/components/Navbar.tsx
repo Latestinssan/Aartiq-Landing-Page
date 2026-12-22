@@ -51,9 +51,9 @@ export const Navbar = ({ onOpenAuth, user }: { onOpenAuth: () => void, user: any
         }`}
       >
         <Link href="/" className="group flex items-center cursor-pointer">
-          <span className="shine-text bg-[linear-gradient(90deg,#b7ade6,#6a66f4,#5f7ae8,#b7ade6)] bg-clip-text text-2xl font-black leading-none tracking-tight text-transparent">
+          <span className="shine-text bg-[linear-gradient(90deg,#ffffff,#d7d2ff,#a9a4ff,#ffffff)] bg-clip-text text-2xl font-black leading-none tracking-tight text-transparent drop-shadow-[0_2px_12px_rgba(3,4,11,0.85)]">
             {APP_INFO.name}
-            <span className="shine-text ml-0.5 inline-block bg-[linear-gradient(90deg,#b7ade6,#6a66f4,#5f7ae8,#b7ade6)] bg-clip-text align-super text-[0.5em] font-bold text-transparent">
+            <span className="shine-text ml-0.5 inline-block bg-[linear-gradient(90deg,#ffffff,#d7d2ff,#a9a4ff,#ffffff)] bg-clip-text align-super text-[0.5em] font-bold text-transparent">
               ™
             </span>
           </span>
