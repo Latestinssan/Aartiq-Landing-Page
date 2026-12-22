@@ -13,7 +13,7 @@ import {
   useInView,
   MotionValue,
 } from "framer-motion";
-import { ArrowRight, Cpu, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
 import { Typewriter, WordReveal } from "./AnimatedText";
 import { GradientBackground } from "./GradientBackground";
 import { TechMarquee } from "./DepthSections";
@@ -208,15 +208,12 @@ export function ScrollScene() {
             />
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }} className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/downloads" className="group flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-sky-300">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }} className="mt-7 flex items-center justify-center">
+            <Link
+              href="/downloads"
+              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b7ade6] via-[#6a66f4] to-[#5f7ae8] px-8 py-4 text-sm font-semibold text-[#0b1030] shadow-[0_18px_50px_-18px_rgba(106,102,244,0.9)] transition hover:brightness-110"
+            >
               Download <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link href="/docs" className="rounded-full border border-white/15 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">
-              Documentation
-            </Link>
-            <Link href="/mcp-settings" className="flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-6 py-3.5 text-sm font-semibold text-sky-300 transition hover:bg-sky-400/20">
-              <Cpu size={15} /> MCP Setup
             </Link>
           </motion.div>
           <div className="w-full [&>div]:py-5">

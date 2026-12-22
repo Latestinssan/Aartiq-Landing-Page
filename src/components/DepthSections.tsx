@@ -189,7 +189,6 @@ export function ClosingCta() {
         </div>
         {/* darkness only at the seams, so the gradient stays bright in the middle */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#03040b] via-[#03040b]/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#03040b] via-[#03040b]/60 to-transparent" />
         <div className="relative z-10">
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             <WordReveal text="Start browsing with Aartiq" shineLast />

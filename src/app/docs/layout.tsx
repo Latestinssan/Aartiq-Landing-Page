@@ -105,6 +105,12 @@ const navigation: NavItem[] = [
     href: "/docs/skills",
     icon: Boxes,
   },
+  {
+    id: "mcp-settings",
+    title: "MCP Settings",
+    href: "/mcp-settings",
+    icon: Server,
+  },
 
   {
     id: "security",
