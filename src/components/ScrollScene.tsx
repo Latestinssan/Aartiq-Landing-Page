@@ -14,7 +14,7 @@ import {
   MotionValue,
 } from "framer-motion";
 import { ArrowRight, Cpu, ListChecks, MessageSquare, ShieldCheck, Zap } from "lucide-react";
-import { WordReveal } from "./AnimatedText";
+import { Typewriter, WordReveal } from "./AnimatedText";
 
 const HEADLINE = ["For", "Questions", "That", "Matter."];
 
@@ -52,7 +52,7 @@ function AgentDemo() {
       style={{ left: "75.6%", top: "33.5%", width: "23.2%", height: "49.5%", fontSize: "0.78cqw" }}
     >
       <motion.div key={`u${step === 0}`} {...pop} className="self-end rounded-[1em] bg-white/10 px-[1.1em] py-[0.8em] text-white/90">
-        Organize my Downloads folder
+        <Typewriter phrases={["Organize my Downloads folder"]} loop={false} hold={600} typeSpeed={38} deleteSpeed={0} caretClassName="bg-white/70" />
       </motion.div>
 
       {step >= 1 && (
@@ -155,7 +155,6 @@ export function ScrollScene() {
   const filter = useTransform(blur, (b) => `blur(${b}px)`);
   const glow = useTransform(p, [0, 0.55], [0.2, 0.95]);
   const imgOpacity = useTransform(p, [0, 0.12, 0.32], [0, 0.55, 1]);
-  const auroraY = useTransform(p, [0, 1], ["0%", "-16%"]);
   const textOpacity = useTransform(p, [0, 0.22], [1, reduce ? 1 : 0]);
   const textY = useTransform(p, [0, 0.22], [0, reduce ? 0 : -70]);
   const hint = useTransform(p, [0, 0.08], [1, 0]);
@@ -175,23 +174,8 @@ export function ScrollScene() {
           my.set((e.clientY - r.top) / r.height - 0.5);
         }}
       >
-        {/* animated aurora */}
-        <motion.div style={{ y: auroraY }} className="pointer-events-none absolute inset-0">
-          <span className="aurora-blob a" />
-          <span className="aurora-blob b" />
-          <span className="aurora-blob c" />
-          <span className="aurora-blob d" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_40%,#03040b_100%)] opacity-70" />
-        </motion.div>
-        {/* same grid as the rest of the page, so the hero background matches */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
+        {/* The page's fixed gradient layer shows through here, so the hero and
+            the sections below share one continuous background. */}
 
         {/* headline block */}
         <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 pt-[11vh] text-center">
@@ -203,8 +187,19 @@ export function ScrollScene() {
             <WordReveal text={HEADLINE.join(" ")} delay={0.2} stagger={0.1} shineLast />
           </h1>
 
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-5 max-w-2xl text-base text-white/60 sm:text-lg">
-            An open-source AI browser that plans, explains, asks permission, then executes.
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="mt-5 flex min-h-[3.5em] max-w-2xl items-start justify-center text-base text-white/60 sm:min-h-[2.5em] sm:text-lg"
+          >
+            <Typewriter
+              phrases={[
+                "An open-source AI browser.",
+                "It plans, explains, asks permission, then executes.",
+                "For questions that matter.",
+              ]}
+            />
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }} className="mt-7 flex flex-wrap items-center justify-center gap-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -62,6 +62,64 @@ export function WordReveal({
           </motion.span>
         );
       })}
+    </span>
+  );
+}
+
+/** Typewriter effect: types each phrase, holds, deletes, then moves on. */
+export function Typewriter({
+  phrases,
+  className = "",
+  typeSpeed = 55,
+  deleteSpeed = 26,
+  hold = 1800,
+  loop = true,
+  caretClassName = "bg-sky-300",
+}: {
+  phrases: string[];
+  className?: string;
+  typeSpeed?: number;
+  deleteSpeed?: number;
+  hold?: number;
+  loop?: boolean;
+  caretClassName?: string;
+}) {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const phrase = phrases[index % phrases.length] ?? "";
+
+  useEffect(() => {
+    if (reduce) {
+      setText(phrase);
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (!deleting && text === phrase) {
+      if (!loop && index === phrases.length - 1) return;
+      timer = setTimeout(() => setDeleting(true), hold);
+    } else if (deleting && text === "") {
+      setDeleting(false);
+      setIndex((i) => (i + 1) % phrases.length);
+    } else {
+      timer = setTimeout(
+        () => setText(phrase.slice(0, text.length + (deleting ? -1 : 1))),
+        deleting ? deleteSpeed : typeSpeed,
+      );
+    }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [text, deleting, phrase, index, phrases.length, typeSpeed, deleteSpeed, hold, loop, reduce]);
+
+  return (
+    <span className={className}>
+      {text}
+      <span
+        aria-hidden
+        className={`ml-1 inline-block h-[1em] w-[2px] translate-y-[0.12em] ${caretClassName} ${reduce ? "" : "animate-pulse"}`}
+      />
     </span>
   );
 }
